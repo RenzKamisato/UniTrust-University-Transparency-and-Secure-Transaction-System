@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Management | UniTrust</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-canvas: #f8faf9;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f1f5f3;
+            --bg-elevated: #ffffff;
+            --border-color: #e2e8e5;
+            --border-hover: #c4d4cc;
+            
+            --text-primary: #0f241d;
+            --text-secondary: #4d665b;
+            --text-muted: #718a7f;
+            
+            --accent-forest: #176348;
+            --accent-deep: #0e3d2c;
+            --accent-emerald: #108e64;
+            --accent-soft: #eaf5f0;
+            --gold-accent: #cfa144;
+            
+            --sidebar-bg: linear-gradient(180deg, #0e3328 0%, #09241c 100%);
+            --sidebar-border: rgba(255, 255, 255, 0.08);
+            --sidebar-text: #bfd9cd;
+            --sidebar-active-bg: linear-gradient(135deg, rgba(16, 142, 100, 0.25), rgba(23, 99, 72, 0.45));
+            --sidebar-active-border: rgba(16, 142, 100, 0.4);
+
+            --shadow-subtle: 0 4px 20px -2px rgba(15, 36, 29, 0.04);
+            --shadow-card: 0 10px 30px -4px rgba(15, 36, 29, 0.06);
+
+            --font-display: "Plus Jakarta Sans", -apple-system, sans-serif;
+            --font-body: "Inter", -apple-system, sans-serif;
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-full: 9999px;
+            --transition-smooth: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-canvas: #0e1111;
+            --bg-surface: #151818;
+            --bg-subtle: #1c2120;
+            --bg-elevated: #212725;
+            --border-color: #27302d;
+            --border-hover: #3b4743;
+            
+            --text-primary: #f2f5f4;
+            --text-secondary: #a3b8b0;
+            --text-muted: #6e827a;
+            
+            --accent-forest: #3fa37f;
+            --accent-deep: #1e4537;
+            --accent-emerald: #47be94;
+            --accent-soft: rgba(63, 163, 127, 0.14);
+            --gold-accent: #ddb25d;
+
+            --sidebar-bg: linear-gradient(180deg, #111414 0%, #0a0c0c 100%);
+            --sidebar-border: rgba(255, 255, 255, 0.05);
+            --sidebar-text: #8eaba0;
+            --sidebar-active-bg: rgba(63, 163, 127, 0.16);
+            --sidebar-active-border: rgba(63, 163, 127, 0.3);
+
+            --shadow-subtle: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+            --shadow-card: 0 10px 30px -4px rgba(0, 0, 0, 0.55);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            line-height: 1.5;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .app {
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr);
+            min-height: 100vh;
+        }
+
+        /* ------------------ SIDEBAR ------------------ */
+        .sidebar {
+            background: var(--sidebar-bg);
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--sidebar-border);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 8px 22px;
+            border-bottom: 1px solid var(--sidebar-border);
+        }
+
+        .logo-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #176348, #0e3d2c);
+            color: var(--gold-accent);
+            border-radius: 10px;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+        }
+
+        .brand__name {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 800;
+            line-height: 1;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+
+        .brand__tagline {
+            font-size: 0.62rem;
+            font-weight: 700;
+            color: #79c5a7;
+            margin-top: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-label {
+            margin: 26px 12px 10px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #729a8a;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--sidebar-text);
+            transition: var(--transition-smooth);
+            border: 1px solid transparent;
+        }
+
+        .nav a:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            transform: translateX(3px);
+        }
+
+        .nav a.active {
+            background: var(--sidebar-active-bg);
+            color: #ffffff;
+            font-weight: 600;
+            border-color: var(--sidebar-active-border);
+        }
+
+        .sidebar-account {
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid var(--sidebar-border);
+        }
+
+        .sidebar-signout {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.04);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .sidebar-signout:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: #ffffff;
+        }
+
+        /* ------------------ MAIN CONTENT & TOPBAR ------------------ */
+        .main {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 36px;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: blur(12px);
+            transition: var(--transition-smooth);
+        }
+
+        .topbar__uni {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .topbar__sub {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+        }
+
+        .topbar__actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .theme-toggle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-size: 0.95rem;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--border-hover);
+            transform: rotate(15deg);
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 13px;
+            border-radius: var(--radius-full);
+            background: var(--accent-soft);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--accent-forest);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .content {
+            padding: 34px 36px 60px;
+            max-width: 1380px;
+            width: 100%;
+        }
+
+        .eyebrow {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent-forest);
+            margin-bottom: 6px;
+        }
+
+        .page-title {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .page-sub {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 28px;
+        }
+
+        .notice {
+            margin-bottom: 24px;
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            background: var(--accent-soft);
+            border: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            color: var(--text-primary);
+        }
+
+        /* ------------------ STATS & FORMS ------------------ */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .stat,
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-subtle);
+            transition: var(--transition-smooth);
+        }
+
+        .stat__label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .stat__value {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-top: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 360px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+            margin-bottom: 24px;
+        }
+
+        .card__title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        .card__sub {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            margin: 4px 0 20px;
+        }
+
+        .field {
+            display: grid;
+            gap: 6px;
+            margin-bottom: 14px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font: 0.86rem var(--font-body);
+            color: var(--text-primary);
+            background: var(--bg-subtle);
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .field input:focus,
+        .field select:focus {
+            background: var(--bg-surface);
+            border-color: var(--accent-forest);
+        }
+
+        .field small {
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: var(--accent-forest);
+            color: #ffffff;
+            font: 700 0.86rem var(--font-body);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .save-btn:hover:not(:disabled) {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+
+        [data-theme="dark"] .save-btn {
+            color: #0b1c15;
+        }
+
+        fieldset {
+            border: none;
+        }
+
+        fieldset:disabled {
+            opacity: 0.55;
+        }
+
+        .message {
+            min-height: 20px;
+            margin-top: 12px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--accent-emerald);
+        }
+
+        .message.is-error {
+            color: #dc2626;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 560px;
+            border-collapse: collapse;
+            font-size: 0.83rem;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        th {
+            background: var(--bg-subtle);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .empty-cell {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 28px;
+        }
+
+        .meter {
+            height: 7px;
+            margin-top: 6px;
+            border-radius: var(--radius-full);
+            background: var(--bg-subtle);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .meter div {
+            height: 100%;
+            background: var(--accent-forest);
+            transition: width 0.9s ease;
+        }
+
+        .stack {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 24px;
+        }
+
+        .row-flash {
+            animation: flash 1.4s ease;
+        }
+
+        @keyframes flash {
+            from { background: var(--accent-soft); }
+            to { background: transparent; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 1100px) {
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .layout { grid-template-columns: minmax(0, 1fr); }
+        }
+
+        @media (max-width: 820px) {
+            .app { grid-template-columns: minmax(0, 1fr); }
+            .sidebar { height: auto; position: static; }
+            .nav { flex-direction: row; flex-wrap: wrap; }
+            .content { padding: 22px 18px; }
+            .topbar { padding: 14px 18px; }
+        }
+
+        @media (max-width: 520px) {
+            .stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="sidebar">
+            <a href="index.html" class="brand">
+                <span class="logo-mark">✦</span>
+                <div class="brand-meta">
+                    <span class="brand__name">UniTrust</span>
+                    <span class="brand__tagline">Universal Allocating System</span>
+                </div>
+            </a>
+
+            <p class="nav-label">Budget Management</p>
+
+            <nav class="nav">
+                <a href="dashboard.html">▦ &nbsp; Overview</a>
+                <a href="allocation.html" class="active" aria-current="page">▤ &nbsp; Budget Management</a>
+                <a href="ledger.html">◉ &nbsp; Blockchain Ledger</a>
+                <a href="tracking.html">⌕ &nbsp; Track Request</a>
+                <a href="approval.html">▣ &nbsp; Admin Approval</a>
+            </nav>
+
+            <div class="sidebar-account" id="sidebar-account" hidden>
+                <button type="button" class="sidebar-signout" id="sign-out">↪ &nbsp; Sign Out</button>
+            </div>
+        </aside>
+
+        <!-- ================= MAIN ================= -->
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <p class="topbar__uni">Universal Allocating System</p>
+                    <p class="topbar__sub">Budget Envelope Management Terminal</p>
+                </div>
+                <div class="topbar__actions">
+                    <button type="button" class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle theme">
+                        <span id="theme-icon">◐</span>
+                    </button>
+                    <span class="pill" id="mode-badge">Checking access</span>
+                </div>
+            </header>
+
+            <section class="content">
+                <p class="eyebrow">Budget Allocation</p>
+                <h1 class="page-title">Budget Management</h1>
+                <p class="page-sub">Central ceiling &rarr; category envelopes &rarr; department allocations.</p>
+
+                <p class="notice" id="page-notice" role="status">Checking access...</p>
+
+                <div class="stats">
+                    <article class="stat">
+                        <p class="stat__label">Institutional Ceiling</p>
+                        <p class="stat__value" id="sum-university">—</p>
+                    </article>
+                    <article class="stat">
+                        <p class="stat__label">Unassigned Ceiling</p>
+                        <p class="stat__value" id="sum-free">—</p>
+                    </article>
+                    <article class="stat">
+                        <p class="stat__label">Allocated to Departments</p>
+                        <p class="stat__value" id="sum-allocated">—</p>
+                    </article>
+                    <article class="stat">
+                        <p class="stat__label">Available to Departments</p>
+                        <p class="stat__value" id="sum-available">—</p>
+                    </article>
+                </div>
+
+                <div class="layout">
+                    <section class="card">
+                        <h2 class="card__title">Record a Budget Change</h2>
+                        <p class="card__sub">Every change is appended to the audit history. Use a minus sign to reduce an amount.</p>
+
+                        <form id="budget-form" novalidate>
+                            <fieldset id="form-fields" disabled>
+                                <label class="field">Target Component
+                                    <select id="change-type">
+                                        <option value="UNIVERSITY">Institutional Total Ceiling</option>
+                                        <option value="ENVELOPE">Category Envelope</option>
+                                        <option value="ALLOCATION">Department Allocation</option>
+                                    </select>
+                                </label>
+
+                                <label class="field" id="department-field" hidden>Department
+                                    <select id="department"></select>
+                                </label>
+
+                                <label class="field" id="category-field" hidden>Category
+                                    <select id="category"></select>
+                                </label>
+
+                                <label class="field">Change amount (₱)
+                                    <input type="text" id="amount" inputmode="decimal" placeholder="Example: 250000.00" autocomplete="off">
+                                    <small id="limit-hint"></small>
+                                </label>
+
+                                <label class="field">Justification / Reason
+                                    <input type="text" id="reason" maxlength="200" placeholder="Why is this modification required?" autocomplete="off">
+                                </label>
+
+                                <button type="submit" class="save-btn" id="save-button">Commit Change</button>
+                            </fieldset>
+                            <p class="message" id="form-message" role="alert"></p>
+                        </form>
+                    </section>
+
+                    <div class="stack">
+                        <section class="card">
+                            <h2 class="card__title">Category Envelopes</h2>
+                            <p class="card__sub">Envelopes cap what departments can be allocated in that category.</p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr><th>Category</th><th>Envelope</th><th>Allocated</th><th>Unassigned</th></tr>
+                                    </thead>
+                                    <tbody id="envelope-body"></tbody>
+                                </table>
+                            </div>
+                        </section>
+
+                        <section class="card">
+                            <h2 class="card__title">Department Allocations</h2>
+                            <p class="card__sub">Available balance indicates allocated amount minus approved disbursements.</p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr><th>Department</th><th>Category</th><th>Allocated</th><th>Disbursed</th><th>Available</th></tr>
+                                    </thead>
+                                    <tbody id="allocation-body"></tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <section class="card" style="margin-bottom: 24px;">
+                    <h2 class="card__title">Approved Projects</h2>
+                    <p class="card__sub">Requests approved by the administrator and sealed on the ledger.</p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Block</th><th>Reference</th><th>Project</th><th>Department</th><th>Category</th><th>Amount</th></tr>
+                            </thead>
+                            <tbody id="disbursement-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2 class="card__title">Modification History</h2>
+                    <p class="card__sub" id="history-sub">Chronological allocation ledger</p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Date</th><th>Target</th><th>Delta</th><th>Justification</th></tr>
+                            </thead>
+                            <tbody id="history-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <!-- ================= CLIENT JAVASCRIPT ================= -->
+    <script>
+        (function initAllocationPage() {
+            const KEYS = {
+                university: "unitrust_university_budget",
+                envelopes: "unitrust_category_envelopes",
+                allocations: "unitrust_budgets",
+                history: "unitrust_budget_history",
+                requests: "unitrust_requests"
+            };
+
+            const CATEGORIES = ["Personnel Services", "MOOE", "Capital Outlay"];
+
+            const DEPARTMENTS = [
+                "College of Engineering",
+                "College of Informatics and Computing Sciences",
+                "College of Arts and Sciences",
+                "College of Industrial Technology",
+                "College of Accountancy, Business, Economics and International Hospitality Management"
+            ];
+
+            const byId = id => document.getElementById(id);
+
+            // 1. Theme Manager
+            const themeToggleBtn = document.getElementById("theme-toggle-btn");
+            const themeIcon = document.getElementById("theme-icon");
+
+            function applyTheme(theme) {
+                document.documentElement.setAttribute("data-theme", theme);
+                localStorage.setItem("unitrust_theme", theme);
+                if (themeIcon) {
+                    themeIcon.textContent = theme === "dark" ? "☼" : "☾";
+                }
+            }
+
+            function initTheme() {
+                const savedTheme = localStorage.getItem("unitrust_theme");
+                if (savedTheme) {
+                    applyTheme(savedTheme);
+                } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+                    applyTheme("dark");
+                } else {
+                    applyTheme("light");
+                }
+            }
+
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener("click", () => {
+                    const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
+                    applyTheme(currentTheme === "dark" ? "light" : "dark");
+                });
+            }
+
+            let mode = "locked";
+            let state = emptyState();
+
+            function emptyState() {
+                return { university: 0, envelopes: {}, allocations: {}, disbursed: {}, history: [], disbursements: [] };
+            }
+
+            const toCentavos = pesos => Math.round(Number(pesos || 0) * 100);
+
+            function formatPeso(centavos) {
+                return (centavos / 100).toLocaleString("en-PH", { style: "currency", currency: "PHP" });
+            }
+
+            function parseAmount(text) {
+                const clean = text.trim().replace(/,/g, "");
+                if (!/^-?\d{1,11}(\.\d{1,2})?$/.test(clean)) return null;
+                return toCentavos(clean);
+            }
+
+            function normalizeCategory(raw) {
+                const value = String(raw || "").toLowerCase();
+                if (value.includes("personnel")) return "Personnel Services";
+                if (value.includes("mooe") || value.includes("maintenance")) return "MOOE";
+                if (value.includes("capital")) return "Capital Outlay";
+                return "Other";
+            }
+
+            const keyOf = (department, category) => department + "|" + category;
+            const sum = values => values.reduce((total, value) => total + value, 0);
+
+            function allocatedInCategory(category) {
+                return sum(Object.entries(state.allocations)
+                    .filter(([key]) => key.endsWith("|" + category))
+                    .map(([, amount]) => amount));
+            }
+
+            const envelopeTotal = () => sum(Object.values(state.envelopes));
+
+            function limitsFor(type, department, category) {
+                if (type === "UNIVERSITY") {
+                    return { current: state.university, minimum: envelopeTotal(), maximum: Infinity };
+                }
+                if (type === "ENVELOPE") {
+                    const current = state.envelopes[category] || 0;
+                    return {
+                        current: current,
+                        minimum: allocatedInCategory(category),
+                        maximum: current + state.university - envelopeTotal()
+                    };
+                }
+                const key = keyOf(department, category);
+                const current = state.allocations[key] || 0;
+                return {
+                    current: current,
+                    minimum: state.disbursed[key] || 0,
+                    maximum: current + (state.envelopes[category] || 0) - allocatedInCategory(category)
+                };
+            }
+
+            function validateChange(change) {
+                if (change.delta === null) return "Enter a valid amount with up to two decimal places.";
+                if (change.delta === 0) return "The change amount cannot be zero.";
+                if (!change.reason) return "Enter a justification for this change.";
+
+                const limits = limitsFor(change.type, change.department, change.category);
+                const result = limits.current + change.delta;
+
+                if (change.delta > 0 && result > limits.maximum) {
+                    return "Over allowable limit. Maximum increase allowed is " +
+                        formatPeso(Math.max(0, limits.maximum - limits.current)) + ".";
+                }
+                if (change.delta < 0 && result < Math.max(0, limits.minimum)) {
+                    return "Exceeds reduction limit. Maximum decrease allowed is " +
+                        formatPeso(Math.max(0, limits.current - Math.max(0, limits.minimum))) + ".";
+                }
+                return "";
+            }
+
+            function readStored(key, fallback) {
+                const raw = localStorage.getItem(key);
+                if (raw === null) return fallback;
+                const value = JSON.parse(raw);
+                if (Array.isArray(fallback) && !Array.isArray(value)) throw new Error("Unexpected data");
+                return value;
+            }
+
+            function addInto(target, key, centavos) {
+                target[key] = (target[key] || 0) + centavos;
+            }
+
+            function loadPreviewState() {
+                const next = emptyState();
+                const university = readStored(KEYS.university, null);
+                next.university = toCentavos(university && university.total);
+
+                Object.entries(readStored(KEYS.envelopes, {})).forEach(([category, amount]) => {
+                    next.envelopes[category] = toCentavos(amount);
+                });
+
+                readStored(KEYS.allocations, []).forEach(entry => {
+                    addInto(next.allocations, keyOf(entry.department, normalizeCategory(entry.category)),
+                        toCentavos(entry.allocatedAmount));
+                });
+
+                readStored(KEYS.requests, [])
+                    .filter(r => r.status === "APPROVED" || r.adminStatus === "Approved")
+                    .forEach(r => addInto(next.disbursed, keyOf(r.department, normalizeCategory(r.category)),
+                        toCentavos(r.amount)));
+
+                next.history = readStored(KEYS.history, []);
+                state = next;
+            }
+
+            function stateFromServer(data) {
+                if (!data || !data.envelopes || !Array.isArray(data.allocations)) {
+                    throw new Error("Unexpected budget response");
+                }
+                const next = emptyState();
+                next.university = toCentavos(data.universityTotal);
+                Object.entries(data.envelopes).forEach(([category, amount]) => {
+                    next.envelopes[category] = toCentavos(amount);
+                });
+                data.allocations.forEach(a => addInto(next.allocations,
+                    keyOf(a.department, normalizeCategory(a.category)), toCentavos(a.amount)));
+                (data.disbursed || []).forEach(d => addInto(next.disbursed,
+                    keyOf(d.department, normalizeCategory(d.category)), toCentavos(d.amount)));
+                next.history = data.history || [];
+                next.disbursements = data.disbursements || [];
+                return next;
+            }
+
+            function saveToPreview(change) {
+                loadPreviewState();
+                const problem = validateChange(change);
+                if (problem) throw new Error(problem);
+
+                const pesos = change.delta / 100;
+                const createdAt = new Date().toISOString();
+
+                if (change.type === "UNIVERSITY") {
+                    localStorage.setItem(KEYS.university,
+                        JSON.stringify({ total: (state.university + change.delta) / 100 }));
+                } else if (change.type === "ENVELOPE") {
+                    const envelopes = readStored(KEYS.envelopes, {});
+                    envelopes[change.category] = ((state.envelopes[change.category] || 0) + change.delta) / 100;
+                    localStorage.setItem(KEYS.envelopes, JSON.stringify(envelopes));
+                } else {
+                    const entries = readStored(KEYS.allocations, []);
+                    entries.push({
+                        department: change.department,
+                        category: change.category,
+                        allocatedAmount: pesos,
+                        reason: change.reason,
+                        createdAt: createdAt
+                    });
+                    localStorage.setItem(KEYS.allocations, JSON.stringify(entries));
+                }
+
+                const history = readStored(KEYS.history, []);
+                history.push({
+                    type: change.type,
+                    department: change.department,
+                    category: change.category,
+                    delta: pesos,
+                    reason: change.reason,
+                    createdAt: createdAt
+                });
+                localStorage.setItem(KEYS.history, JSON.stringify(history));
+                loadPreviewState();
+            }
+
+            async function saveToServer(change) {
+                const response = await fetch("/api/budgets/changes", {
+                    method: "POST",
+                    credentials: "include",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        type: change.type,
+                        department: change.department,
+                        category: change.category,
+                        amount: (change.delta / 100).toFixed(2),
+                        reason: change.reason
+                    })
+                });
+                if (!response.ok) {
+                    const body = await response.json().catch(() => ({}));
+                    throw new Error(body.error || "The server did not save this modification.");
+                }
+            }
+
+            async function refreshFromServer() {
+                const response = await fetch("/api/budgets", { credentials: "include" });
+                if (!response.ok) throw new Error("Budget request failed");
+                state = stateFromServer(await response.json());
+            }
+
+            function animateMoney(element, target) {
+                const from = Number(element.dataset.value || 0);
+                element.dataset.value = String(target);
+                cancelAnimationFrame(element.countFrame);
+
+                const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                if (reduceMotion || document.hidden || from === target) {
+                    element.textContent = formatPeso(target);
+                    return;
+                }
+
+                let start = null;
+                function frame(now) {
+                    if (start === null) start = now;
+                    const progress = Math.min(1, (now - start) / 900);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    element.textContent = formatPeso(progress === 1 ? target : from + (target - from) * eased);
+                    if (progress < 1) element.countFrame = requestAnimationFrame(frame);
+                }
+                element.countFrame = requestAnimationFrame(frame);
+            }
+
+            function fillTable(id, rows, columnCount, emptyMessage) {
+                const body = byId(id);
+                body.innerHTML = "";
+                const list = rows.length ? rows : [{ cells: [emptyMessage], empty: true }];
+
+                list.forEach(item => {
+                    const row = document.createElement("tr");
+                    if (item.flash) row.className = "row-flash";
+                    item.cells.forEach(text => {
+                        const cell = document.createElement("td");
+                        cell.textContent = text;
+                        if (item.empty) {
+                            cell.colSpan = columnCount;
+                            cell.className = "empty-cell";
+                        }
+                        row.appendChild(cell);
+                    });
+                    if (item.percent !== undefined) {
+                        const meter = document.createElement("div");
+                        meter.className = "meter";
+                        const fill = document.createElement("div");
+                        fill.style.width = Math.min(100, item.percent) + "%";
+                        meter.appendChild(fill);
+                        row.cells[2].appendChild(meter);
+                    }
+                    body.appendChild(row);
+                });
+            }
+
+            function describe(entry) {
+                if (entry.type === "UNIVERSITY") return "Total Ceiling";
+                if (entry.type === "ENVELOPE") return entry.category + " envelope";
+                return entry.department + " · " + entry.category;
+            }
+
+            function render(changed) {
+                const allocated = sum(Object.values(state.allocations));
+                const disbursed = sum(Object.values(state.disbursed));
+
+                animateMoney(byId("sum-university"), state.university);
+                animateMoney(byId("sum-free"), state.university - envelopeTotal());
+                animateMoney(byId("sum-allocated"), allocated);
+                animateMoney(byId("sum-available"), allocated - disbursed);
+
+                fillTable("envelope-body", CATEGORIES.map(category => {
+                    const envelope = state.envelopes[category] || 0;
+                    const used = allocatedInCategory(category);
+                    return {
+                        cells: [category, formatPeso(envelope), formatPeso(used), formatPeso(envelope - used)],
+                        percent: envelope > 0 ? (used / envelope) * 100 : 0,
+                        flash: Boolean(changed) && changed.type !== "UNIVERSITY" && changed.category === category
+                    };
+                }), 4, "");
+
+                const keys = [...new Set([...Object.keys(state.allocations), ...Object.keys(state.disbursed)])].sort();
+                fillTable("allocation-body", keys.map(key => {
+                    const [department, category] = key.split("|");
+                    const amount = state.allocations[key] || 0;
+                    const spent = state.disbursed[key] || 0;
+                    return {
+                        cells: [department, category, formatPeso(amount), formatPeso(spent), formatPeso(amount - spent)],
+                        flash: Boolean(changed) && changed.type === "ALLOCATION" &&
+                            keyOf(changed.department, changed.category) === key
+                    };
+                }), 5, "No department allocations registered.");
+
+                fillTable("disbursement-body", state.disbursements.map(item => ({
+                    cells: ["#" + item.blockNo, item.referenceNo, item.projectTitle || "—", item.department,
+                        item.category, formatPeso(toCentavos(item.amount))]
+                })), 6, "No approved projects yet.");
+
+                fillTable("history-body", state.history.slice()
+                    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+                    .map(entry => ({
+                        cells: [
+                            new Date(entry.createdAt).toLocaleString("en-PH", { dateStyle: "medium", timeStyle: "short" }),
+                            describe(entry),
+                            formatPeso(toCentavos(entry.delta)),
+                            entry.reason
+                        ]
+                    })), 4, "No modifications recorded.");
+
+                updateForm();
+            }
+
+            function currentSelection() {
+                const type = byId("change-type").value;
+                return {
+                    type: type,
+                    department: type === "ALLOCATION" ? byId("department").value : "",
+                    category: type === "UNIVERSITY" ? "" : byId("category").value
+                };
+            }
+
+            function updateForm() {
+                const selected = currentSelection();
+                byId("department-field").hidden = selected.type !== "ALLOCATION";
+                byId("category-field").hidden = selected.type === "UNIVERSITY";
+
+                const limits = limitsFor(selected.type, selected.department, selected.category);
+                let hint = "Current: " + formatPeso(limits.current);
+                if (limits.maximum !== Infinity) {
+                    hint += " · Can add up to " + formatPeso(Math.max(0, limits.maximum - limits.current));
+                }
+                byId("limit-hint").textContent = hint;
+            }
+
+            function showMessage(text, isError) {
+                const message = byId("form-message");
+                message.textContent = text;
+                message.classList.toggle("is-error", Boolean(isError));
+            }
+
+            function setMode(nextMode, badge, notice) {
+                mode = nextMode;
+                byId("mode-badge").textContent = badge;
+                byId("page-notice").textContent = notice;
+                byId("page-notice").hidden = !notice;
+                byId("form-fields").disabled = nextMode === "locked";
+            }
+
+            function startPreview() {
+                try {
+                    loadPreviewState();
+                } catch (error) {
+                    setMode("locked", "Unavailable", "Saved preview data could not be parsed.");
+                    return;
+                }
+                setMode("preview", "Preview Mode", "Local preview mode: Modifications are saved in your local browser state.");
+                byId("history-sub").textContent = "Local preview history.";
+                render();
+            }
+
+            async function start() {
+                initTheme();
+
+                let response;
+                try {
+                    response = await fetch("/api/auth/me", { credentials: "include" });
+                } catch (error) {
+                    startPreview();
+                    return;
+                }
+                if (response.status === 404) {
+                    startPreview();
+                    return;
+                }
+                if (response.status === 401 || response.status === 403) {
+                    setMode("locked", "Sign-in required", "Administrator privileges required to access allocation configuration.");
+                    return;
+                }
+                try {
+                    if (!response.ok) throw new Error("Access check failed");
+                    const user = await response.json();
+                    if (String(user.role).toUpperCase() !== "ADMIN") {
+                        setMode("locked", "Access denied", "Restricted to authorized system administrators.");
+                        return;
+                    }
+                    await refreshFromServer();
+                    setMode("server", "Administrator", "");
+                    byId("sidebar-account").hidden = false;
+                    render();
+                } catch (error) {
+                    setMode("locked", "Unavailable", "Server data synchronization currently unavailable.");
+                }
+            }
+
+            function fillSelect(id, values) {
+                values.forEach(value => {
+                    const option = document.createElement("option");
+                    option.value = value;
+                    option.textContent = value;
+                    byId(id).appendChild(option);
+                });
+            }
+
+            byId("sign-out").addEventListener("click", async () => {
+                if (!confirm("Are you sure you want to sign out?")) return;
+                try {
+                    const response = await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
+                    if (!response.ok) throw new Error("Sign out failed");
+                    window.location.href = "index.html";
+                } catch (error) {
+                    showMessage("Sign out failed.", true);
+                }
+            });
+
+            fillSelect("department", DEPARTMENTS);
+            fillSelect("category", CATEGORIES);
+
+            ["change-type", "department", "category"].forEach(id => {
+                byId(id).addEventListener("change", () => {
+                    showMessage("");
+                    updateForm();
+                });
+            });
+
+            byId("budget-form").addEventListener("submit", async event => {
+                event.preventDefault();
+                if (mode === "locked") return;
+
+                const change = Object.assign(currentSelection(), {
+                    delta: parseAmount(byId("amount").value),
+                    reason: byId("reason").value.trim()
+                });
+
+                const problem = validateChange(change);
+                if (problem) {
+                    showMessage(problem, true);
+                    return;
+                }
+
+                const button = byId("save-button");
+                button.disabled = true;
+                button.textContent = "Processing...";
+                showMessage("");
+
+                try {
+                    if (mode === "server") await saveToServer(change);
+                    else saveToPreview(change);
+                } catch (error) {
+                    showMessage(error.message || "Modification could not be committed.", true);
+                    button.disabled = false;
+                    button.textContent = "Commit Change";
+                    return;
+                }
+
+                byId("amount").value = "";
+                byId("reason").value = "";
+                button.disabled = false;
+                button.textContent = "Commit Change";
+
+                try {
+                    if (mode === "server") await refreshFromServer();
+                    render(change);
+                    showMessage(mode === "server" ? "Modification committed." : "Local preview modification saved.");
+                } catch (error) {
+                    setMode("locked", "Unavailable", "Modification saved, but updated metrics could not be fetched.");
+                }
+            });
+
+            start();
+        })();
+    </script>
+</body>
+</html>

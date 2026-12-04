@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Access | UniTrust</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f3f6f4;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            color: #26352f;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 1060px;
+            min-height: 640px;
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(18, 62, 51, 0.10);
+        }
+
+        .login-brand {
+            background: linear-gradient(145deg, #123e33, #1d634d);
+            color: #ffffff;
+            padding: 50px;
+            display: flex;
+            align-items: center;
+        }
+
+        .brand-content {
+            width: 100%;
+            min-height: 520px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+            color: #bce5ce;
+        }
+
+        .brand-message {
+            margin-top: auto;
+            margin-bottom: auto;
+        }
+
+        .brand-label {
+            color: #bce5ce;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 22px;
+        }
+
+        .brand-message h1 {
+            font-size: 42px;
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+            margin-bottom: 22px;
+        }
+
+        .brand-message > p:last-child {
+            color: #d1e4da;
+            font-size: 13px;
+            line-height: 1.9;
+            max-width: 350px;
+        }
+
+        .brand-footer {
+            color: #b8d4c8;
+            font-size: 10px;
+        }
+
+        .login-form-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 44px 48px;
+        }
+
+        .login-content {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            padding: 5px;
+            background: #eef3f0;
+            border-radius: 10px;
+            margin-bottom: 26px;
+        }
+
+        .auth-tab {
+            height: 38px;
+            border: none;
+            border-radius: 7px;
+            background: transparent;
+            color: #527064;
+            font-family: "Inter", sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .auth-tab.is-active {
+            background: #ffffff;
+            color: #176348;
+            box-shadow: 0 2px 8px rgba(18, 62, 51, 0.08);
+        }
+
+        .login-heading {
+            margin-bottom: 24px;
+        }
+
+        .welcome-label {
+            color: #25805c;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .login-heading h2 {
+            color: #193d30;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            margin-bottom: 6px;
+        }
+
+        .login-heading > p:last-child {
+            color: #84918b;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .form-grid-two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #34483e;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            height: 44px;
+            padding: 0 13px;
+            border: 1px solid #dce5df;
+            border-radius: 7px;
+            background: #fbfdfb;
+            color: #26352f;
+            font-family: "Inter", sans-serif;
+            font-size: 12px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #27815d;
+            box-shadow: 0 0 0 3px rgba(39, 129, 93, 0.08);
+        }
+
+        .field-hint {
+            display: block;
+            margin-top: 5px;
+            font-size: 10px;
+            color: #6b7d74;
+            line-height: 1.4;
+        }
+
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+            display: block;
+        }
+
+        .password-wrapper input {
+            display: block;
+            width: 100%;
+            height: 44px;
+            padding: 0 44px 0 13px;
+        }
+
+        .password-wrapper .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 0;
+            bottom: 0;
+            width: 28px;
+            height: 44px;
+            border: none;
+            background: transparent;
+            color: #84918b;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .toggle-password:hover {
+            color: #176348;
+        }
+
+        .form-feedback {
+            font-size: 11px;
+            margin-top: 2px;
+            margin-bottom: 12px;
+            min-height: 16px;
+            line-height: 1.45;
+        }
+
+        .form-feedback.is-error {
+            color: #d34444;
+        }
+
+        .form-feedback.is-success {
+            color: #176348;
+            font-weight: 600;
+        }
+
+        .login-button {
+            width: 100%;
+            height: 46px;
+            border: none;
+            border-radius: 7px;
+            background: #176348;
+            color: #ffffff;
+            font-family: "Inter", sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .login-button:hover:not(:disabled) {
+            background: #104b37;
+            transform: translateY(-1px);
+        }
+
+        .login-button:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .login-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 18px;
+            color: #84918b;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        .login-note span {
+            color: #27815d;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #527064;
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #176348;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 780px) {
+            body { padding: 15px; }
+            .login-container { grid-template-columns: 1fr; max-width: 460px; }
+            .login-brand { padding: 30px; min-height: 210px; }
+            .brand-content { min-height: 150px; }
+            .brand-message { margin: 24px 0; }
+            .brand-message h1 { font-size: 28px; }
+            .brand-footer { display: none; }
+            .login-form-section { padding: 32px 24px; }
+            .form-grid-two { grid-template-columns: 1fr; gap: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="login-container">
+        <section class="login-brand">
+            <div class="brand-content">
+                <div class="brand-logo">
+                    <span class="logo-icon">✦</span>
+                    <span>UniTrust</span>
+                </div>
+
+                <div class="brand-message">
+                    <p class="brand-label">BATANGAS UNIVERSITY TRANSPARENCY</p>
+                    <h1>Trust through<br>transparency.</h1>
+                    <p>
+                        Access your Batangas university account to submit, audit,
+                        approve, or monitor institutional financial requests.
+                    </p>
+                </div>
+
+                <div class="brand-footer">
+                    © 2026 UniTrust · Universal Allocating System
+                </div>
+            </div>
+        </section>
+
+        <section class="login-form-section">
+            <div class="login-content">
+
+                <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+                    <button type="button" class="auth-tab is-active" id="tab-login" role="tab" aria-selected="true">Sign In</button>
+                    <button type="button" class="auth-tab" id="tab-signup" role="tab" aria-selected="false">Sign Up</button>
+                </div>
+
+                <!-- ================= SIGN IN PANEL ================= -->
+                <div id="panel-login">
+                    <div class="login-heading">
+                        <p class="welcome-label">UNITRUST PORTAL</p>
+                        <h2>Welcome back</h2>
+                        <p>Sign in using your username or institutional email.</p>
+                    </div>
+
+                    <form id="login-form" novalidate>
+                        <div class="form-group">
+                            <label for="login-university">Batangas University (Session Scope)</label>
+                            <select id="login-university" required></select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-username">Username or Institutional Email</label>
+                            <input
+                                type="text"
+                                id="login-username"
+                                placeholder="Username or institutional email"
+                                autocomplete="username"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <div class="password-wrapper">
+                                <input
+                                    type="password"
+                                    id="login-password"
+                                    placeholder="Enter your password"
+                                    autocomplete="current-password"
+                                    required
+                                >
+                                <button
+                                    type="button"
+                                    class="toggle-password"
+                                    data-target="login-password"
+                                    aria-label="Show password"
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <p id="login-feedback" class="form-feedback" role="alert"></p>
+
+                        <button type="submit" id="login-button" class="login-button">
+                            Sign In
+                        </button>
+                    </form>
+                </div>
+
+                <!-- ================= SIGN UP PANEL ================= -->
+                <div id="panel-signup" hidden>
+                    <div class="login-heading">
+                        <p class="welcome-label">BATANGAS ACCOUNT REGISTRATION</p>
+                        <h2>Create account</h2>
+                        <p>Only recognized universities in Batangas and their official email domains are accepted.</p>
+                    </div>
+
+                    <form id="signup-form" novalidate>
+                        <div class="form-grid-two">
+                            <div class="form-group">
+                                <label for="signup-fullname">Full Name</label>
+                                <input type="text" id="signup-fullname" maxlength="100" placeholder="Juan Dela Cruz" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="signup-username">Username</label>
+                                <input type="text" id="signup-username" maxlength="50" placeholder="juan_cics" autocomplete="username" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signup-university">University in Batangas</label>
+                            <select id="signup-university" required></select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signup-email">Institutional Email</label>
+                            <input type="email" id="signup-email" maxlength="100" placeholder="name@g.batstate-u.edu.ph" autocomplete="email" required>
+                            <small class="field-hint" id="signup-domain-hint"></small>
+                        </div>
+
+                        <div class="form-grid-two">
+                            <div class="form-group">
+                                <label for="signup-role">Role</label>
+                                <select id="signup-role" required>
+                                    <option value="STUDENT">Student</option>
+                                    <option value="DEPARTMENT">Department</option>
+                                    <option value="AUDITOR">Auditor</option>
+                                    <option value="ADMIN">Admin</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group" id="signup-department-group">
+                                <label for="signup-department" id="signup-department-label">College / Department</label>
+                                <select id="signup-department"></select>
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="signup-staffcode-group" hidden>
+                            <label for="signup-staffcode">Staff Authorization Code (if required by server)</label>
+                            <input type="password" id="signup-staffcode" placeholder="Enter authorization code if configured" autocomplete="off">
+                        </div>
+
+                        <div class="form-grid-two">
+                            <div class="form-group">
+                                <label for="signup-password">Password</label>
+                                <div class="password-wrapper">
+                                    <input type="password" id="signup-password" minlength="8" maxlength="128" placeholder="Min. 8 chars" autocomplete="new-password" required>
+                                    <button type="button" class="toggle-password" data-target="signup-password" aria-label="Show password">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="signup-confirm">Confirm Password</label>
+                                <div class="password-wrapper">
+                                    <input type="password" id="signup-confirm" minlength="8" maxlength="128" placeholder="Re-enter password" autocomplete="new-password" required>
+                                    <button type="button" class="toggle-password" data-target="signup-confirm" aria-label="Show password">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p id="signup-feedback" class="form-feedback" role="alert"></p>
+
+                        <button type="submit" id="signup-button" class="login-button">
+                            Create Account
+                        </button>
+                    </form>
+                </div>
+
+                <div class="login-note">
+                    <span>✦</span>
+                    Institutional domain, role rules, and session scope are verified server-side.
+                </div>
+
+                <a href="index.html" class="back-link">
+                    ← Back to Public Portal
+                </a>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        (function initAuthPage() {
+            const roleDestinations = {
+                STUDENT: "dashboard.html",
+                DEPARTMENT: "request.html",
+                AUDITOR: "auditor.html",
+                ADMIN: "approval.html"
+            };
+
+            const FALLBACK_UNIVERSITIES = [
+                { name: "Batangas State University", domains: ["batstate-u.edu.ph", "g.batstate-u.edu.ph"] },
+                { name: "University of Batangas", domains: ["ub.edu.ph"] },
+                { name: "Lyceum of the Philippines University - Batangas", domains: ["lpubatangas.edu.ph"] },
+                { name: "De La Salle Lipa", domains: ["dlsl.edu.ph"] },
+                { name: "FAITH Colleges", domains: ["firstasia.edu.ph"] },
+                { name: "Polytechnic University of the Philippines - Sto. Tomas", domains: ["pup.edu.ph", "iskolarngbayan.pup.edu.ph"] },
+                { name: "Colegio ng Lungsod ng Batangas", domains: ["clb.edu.ph"] },
+                { name: "Lipa City Colleges", domains: ["lipacitycolleges.edu.ph"] },
+                { name: "Batangas Eastern Colleges", domains: ["bec.edu.ph"] },
+                { name: "Tanauan Institute", domains: ["tanauaninstitute.edu.ph"] }
+            ];
+
+            const DEPARTMENTS = [
+                "College of Engineering",
+                "College of Informatics and Computing Sciences",
+                "College of Arts and Sciences",
+                "College of Industrial Technology",
+                "College of Accountancy, Business, Economics and International Hospitality Management"
+            ];
+
+            let universities = FALLBACK_UNIVERSITIES;
+
+            const byId = id => document.getElementById(id);
+            const tabLogin = byId("tab-login");
+            const tabSignup = byId("tab-signup");
+            const panelLogin = byId("panel-login");
+            const panelSignup = byId("panel-signup");
+
+            const loginForm = byId("login-form");
+            const loginFeedback = byId("login-feedback");
+            const loginButton = byId("login-button");
+
+            const signupForm = byId("signup-form");
+            const signupFeedback = byId("signup-feedback");
+            const signupButton = byId("signup-button");
+
+            function setFeedback(el, message, isError) {
+                el.textContent = message;
+                el.classList.toggle("is-error", Boolean(message && isError));
+                el.classList.toggle("is-success", Boolean(message && !isError));
+            }
+
+            function switchMode(mode) {
+                const isLogin = mode === "login";
+                tabLogin.classList.toggle("is-active", isLogin);
+                tabSignup.classList.toggle("is-active", !isLogin);
+                tabLogin.setAttribute("aria-selected", String(isLogin));
+                tabSignup.setAttribute("aria-selected", String(!isLogin));
+                panelLogin.hidden = !isLogin;
+                panelSignup.hidden = isLogin;
+            }
+
+            tabLogin.addEventListener("click", () => switchMode("login"));
+            tabSignup.addEventListener("click", () => switchMode("signup"));
+
+            function populateUniversitySelects() {
+                ["login-university", "signup-university"].forEach(selectId => {
+                    const select = byId(selectId);
+                    select.innerHTML = "";
+                    const placeholder = document.createElement("option");
+                    placeholder.value = "";
+                    placeholder.textContent = "Select Batangas university...";
+                    select.appendChild(placeholder);
+
+                    universities.forEach(uni => {
+                        const opt = document.createElement("option");
+                        opt.value = uni.name;
+                        opt.textContent = uni.name;
+                        select.appendChild(opt);
+                    });
+                });
+                updateDomainHint();
+            }
+
+            function populateDepartments() {
+                const select = byId("signup-department");
+                select.innerHTML = "";
+                const blank = document.createElement("option");
+                blank.value = "";
+                blank.textContent = "Select college / department...";
+                select.appendChild(blank);
+
+                DEPARTMENTS.forEach(dept => {
+                    const opt = document.createElement("option");
+                    opt.value = dept;
+                    opt.textContent = dept;
+                    select.appendChild(opt);
+                });
+            }
+
+            function getSelectedUniversity(name) {
+                return universities.find(u => u.name === name) || null;
+            }
+
+            function updateDomainHint() {
+                const uni = getSelectedUniversity(byId("signup-university").value);
+                const hint = byId("signup-domain-hint");
+                if (!uni) {
+                    hint.textContent = "Select a Batangas university to see accepted email domains.";
+                    return;
+                }
+                hint.textContent = "Accepted domain(s): " + uni.domains.map(d => "@" + d).join(", ");
+            }
+
+            function updateRoleFields() {
+                const role = byId("signup-role").value;
+                const deptGroup = byId("signup-department-group");
+                const deptLabel = byId("signup-department-label");
+                const deptSelect = byId("signup-department");
+                const staffCodeGroup = byId("signup-staffcode-group");
+
+                if (role === "DEPARTMENT") {
+                    deptGroup.hidden = false;
+                    deptLabel.textContent = "College / Department (Required)";
+                    deptSelect.required = true;
+                } else if (role === "STUDENT") {
+                    deptGroup.hidden = false;
+                    deptLabel.textContent = "College (Optional)";
+                    deptSelect.required = false;
+                } else {
+                    deptGroup.hidden = true;
+                    deptSelect.required = false;
+                    deptSelect.value = "";
+                }
+
+                staffCodeGroup.hidden = role === "STUDENT";
+            }
+
+            byId("signup-university").addEventListener("change", updateDomainHint);
+            byId("signup-role").addEventListener("change", updateRoleFields);
+
+            async function loadUniversities() {
+                try {
+                    const response = await fetch("/api/auth/universities", { credentials: "include" });
+                    if (response.ok) {
+                        const data = await response.json();
+                        if (Array.isArray(data.universities) && data.universities.length > 0) {
+                            universities = data.universities;
+                        }
+                    }
+                } catch (err) {}
+                populateUniversitySelects();
+            }
+
+            async function checkExistingSession() {
+                try {
+                    const response = await fetch("/api/auth/me", { credentials: "include" });
+                    if (!response.ok) return;
+                    const user = await response.json();
+                    const dest = roleDestinations[String(user.role || "").toUpperCase()];
+                    if (dest) window.location.replace(dest);
+                } catch (err) {}
+            }
+
+            loginForm.addEventListener("submit", async function (event) {
+                event.preventDefault();
+                setFeedback(loginFeedback, "", true);
+
+                const university = byId("login-university").value.trim();
+                const username = byId("login-username").value.trim();
+                const password = byId("login-password").value;
+
+                if (!university || !username || !password) {
+                    setFeedback(loginFeedback, "Please select your university and enter your credentials.", true);
+                    return;
+                }
+
+                loginButton.disabled = true;
+                loginButton.textContent = "Signing in...";
+
+                try {
+                    const response = await fetch("/api/auth/login", {
+                        method: "POST",
+                        credentials: "include",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            university: university,
+                            username: username,
+                            password: password
+                        })
+                    });
+
+                    const data = await response.json().catch(() => ({}));
+                    if (!response.ok) {
+                        setFeedback(loginFeedback, data.error || "Invalid credentials or university scope.", true);
+                        return;
+                    }
+
+                    const role = String(data.role || "").toUpperCase();
+                    const destination = data.dashboardPage || roleDestinations[role];
+                    if (!destination) {
+                        setFeedback(loginFeedback, "Account role is not configured for portal access.", true);
+                        return;
+                    }
+
+                    window.location.replace(destination);
+                } catch (err) {
+                    setFeedback(loginFeedback, "Cannot reach the UniTrust server.", true);
+                } finally {
+                    loginButton.disabled = false;
+                    loginButton.textContent = "Sign In";
+                }
+            });
+
+            signupForm.addEventListener("submit", async function (event) {
+                event.preventDefault();
+                setFeedback(signupFeedback, "", true);
+
+                const fullName = byId("signup-fullname").value.trim();
+                const username = byId("signup-username").value.trim();
+                const university = byId("signup-university").value.trim();
+                const email = byId("signup-email").value.trim().toLowerCase();
+                const role = byId("signup-role").value;
+                const department = byId("signup-department").value;
+                const staffCode = byId("signup-staffcode").value.trim();
+                const password = byId("signup-password").value;
+                const confirmPassword = byId("signup-confirm").value;
+
+                if (!fullName || !username || !university || !email || !password || !confirmPassword) {
+                    setFeedback(signupFeedback, "Please complete all required fields.", true);
+                    return;
+                }
+
+                const uniObj = getSelectedUniversity(university);
+                if (!uniObj) {
+                    setFeedback(signupFeedback, "Please select a Batangas university from the list.", true);
+                    return;
+                }
+
+                const domain = email.includes("@") ? email.split("@").pop() : "";
+                if (!uniObj.domains.includes(domain)) {
+                    setFeedback(signupFeedback,
+                        "Use an official " + uniObj.name + " email (" + uniObj.domains.map(d => "@" + d).join(", ") + ").",
+                        true);
+                    return;
+                }
+
+                if (role === "DEPARTMENT" && !department) {
+                    setFeedback(signupFeedback, "Please select your college or department.", true);
+                    return;
+                }
+                if (password.length < 8) {
+                    setFeedback(signupFeedback, "Password must be at least 8 characters.", true);
+                    return;
+                }
+                if (password !== confirmPassword) {
+                    setFeedback(signupFeedback, "Passwords do not match.", true);
+                    return;
+                }
+
+                signupButton.disabled = true;
+                signupButton.textContent = "Creating account...";
+
+                try {
+                    const response = await fetch("/api/auth/signup", {
+                        method: "POST",
+                        credentials: "include",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            fullName: fullName,
+                            username: username,
+                            university: university,
+                            email: email,
+                            role: role,
+                            department: department,
+                            staffCode: staffCode,
+                            password: password,
+                            confirmPassword: confirmPassword
+                        })
+                    });
+
+                    const data = await response.json().catch(() => ({}));
+                    if (!response.ok) {
+                        setFeedback(signupFeedback, data.error || "Could not create account.", true);
+                        return;
+                    }
+
+                    signupForm.reset();
+                    updateRoleFields();
+                    updateDomainHint();
+
+                    switchMode("login");
+                    byId("login-university").value = university;
+                    byId("login-username").value = username;
+                    byId("login-password").value = "";
+                    setFeedback(loginFeedback, "Account created! Sign in with your password.", false);
+                } catch (err) {
+                    setFeedback(signupFeedback, "Cannot reach the UniTrust server.", true);
+                } finally {
+                    signupButton.disabled = false;
+                    signupButton.textContent = "Create Account";
+                }
+            });
+
+            document.querySelectorAll(".toggle-password").forEach(btn => {
+                btn.addEventListener("click", function () {
+                    const input = byId(btn.dataset.target);
+                    if (!input) return;
+                    const showing = input.type === "text";
+                    input.type = showing ? "password" : "text";
+                    btn.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+                });
+            });
+
+            populateDepartments();
+            updateRoleFields();
+            loadUniversities();
+            checkExistingSession();
+        })();
+    </script>
+
+</body>
+</html>

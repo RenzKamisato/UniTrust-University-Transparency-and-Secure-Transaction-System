@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniTrust | Universal Allocating System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ================= DESIGN TOKENS & DUAL THEME ENGINE ================= */
+        :root {
+            /* Light Mode Palette */
+            --bg-canvas: #f8faf9;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f1f5f3;
+            --bg-elevated: #ffffff;
+            --border-color: #e2e8e5;
+            --border-hover: #c4d4cc;
+
+            --text-primary: #0f241d;
+            --text-secondary: #4d665b;
+            --text-muted: #718a7f;
+
+            --accent-forest: #176348;
+            --accent-deep: #0e3d2c;
+            --accent-emerald: #108e64;
+            --accent-soft: #eaf5f0;
+            --gold-accent: #d9a84e;
+
+            --nav-bg: rgba(255, 255, 255, 0.85);
+            --nav-border: rgba(226, 232, 229, 0.85);
+
+            --hero-bg-img: url('https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=2000&q=80');
+            --hero-overlay-top: rgba(248, 250, 249, 0.40);
+            --hero-overlay-mid: rgba(248, 250, 249, 0.82);
+            --hero-overlay-bottom: #f8faf9;
+
+            --shadow-subtle: 0 4px 20px -2px rgba(15, 36, 29, 0.04);
+            --shadow-card: 0 10px 30px -4px rgba(15, 36, 29, 0.06);
+            --shadow-elevated: 0 20px 45px -8px rgba(15, 36, 29, 0.10);
+
+            --font-display: "Plus Jakarta Sans", -apple-system, sans-serif;
+            --font-body: "Inter", -apple-system, sans-serif;
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-full: 9999px;
+            --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Dark Mode Palette */
+        [data-theme="dark"] {
+            --bg-canvas: #0e1111;
+            --bg-surface: #151818;
+            --bg-subtle: #1c2120;
+            --bg-elevated: #212725;
+            --border-color: #27302d;
+            --border-hover: #3b4743;
+
+            --text-primary: #f2f5f4;
+            --text-secondary: #a3b8b0;
+            --text-muted: #6e827a;
+
+            --accent-forest: #3fa37f;
+            --accent-deep: #1e4537;
+            --accent-emerald: #47be94;
+            --accent-soft: rgba(63, 163, 127, 0.14);
+            --gold-accent: #d9a84e;
+
+            --nav-bg: rgba(21, 24, 24, 0.85);
+            --nav-border: rgba(39, 48, 45, 0.85);
+
+            --hero-bg-img: url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=80');
+            --hero-overlay-top: rgba(14, 17, 17, 0.55);
+            --hero-overlay-mid: rgba(14, 17, 17, 0.85);
+            --hero-overlay-bottom: #0e1111;
+
+            --shadow-subtle: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+            --shadow-card: 0 10px 30px -4px rgba(0, 0, 0, 0.5);
+            --shadow-elevated: 0 20px 45px -8px rgba(0, 0, 0, 0.65);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            background-color: var(--bg-canvas);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        /* ================= AUTHENTIC UNITRUST SPARK LOGO (login.html match) ================= */
+        .logo-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--gold-accent);
+            border-radius: 10px;
+            font-size: 1.25rem;
+            line-height: 1;
+            user-select: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+            transition: var(--transition-smooth);
+        }
+
+        .brand:hover .logo-mark {
+            transform: rotate(10deg) scale(1.05);
+        }
+
+        .nav-logo-mark {
+            background: linear-gradient(135deg, var(--accent-forest), var(--accent-deep));
+            color: var(--gold-accent);
+        }
+
+        /* ================= MINIMAL UNIFORM SVG ICONS (LUCIDE STYLE) ================= */
+        .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.25rem;
+            height: 1.25rem;
+            flex-shrink: 0;
+            vertical-align: middle;
+        }
+
+        .icon svg {
+            width: 100%;
+            height: 100%;
+            stroke: currentColor;
+            stroke-width: 1.85;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+
+        .icon-sm { width: 1rem; height: 1rem; }
+        .icon-md { width: 1.35rem; height: 1.35rem; }
+        .icon-lg { width: 1.65rem; height: 1.65rem; }
+        .icon-xl { width: 2.1rem; height: 2.1rem; }
+
+        /* ================= INTRO SEQUENCE (SHARP LOGO, BLURRED BACKDROP, CLEAN EXIT) ================= */
+        #intro-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            /* Only the background receives the blur softening to draw clean focus to the logo */
+            background: rgba(14, 25, 20, 0.32);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            opacity: 1;
+            transition: opacity 0.4s ease-out;
+        }
+
+        #intro-overlay.intro-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .intro-stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            /* Sharp, non-blurred logo rendering */
+            filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.28));
+            animation: introLogoEntrance 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .intro-logo-box {
+            width: 78px;
+            height: 78px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #176348, #0b3b2c);
+            color: var(--gold-accent);
+            border-radius: 22px;
+            font-size: 2.5rem;
+            line-height: 1;
+            user-select: none;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 16px 36px rgba(14, 61, 44, 0.45);
+        }
+
+        .intro-title {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        @keyframes introLogoEntrance {
+            0% {
+                opacity: 0;
+                transform: scale(0.72) translateY(20px) rotate(-10deg);
+            }
+            38% {
+                opacity: 1;
+                transform: scale(1.05) translateY(-2px) rotate(4deg);
+            }
+            68% {
+                opacity: 1;
+                transform: scale(1) translateY(0) rotate(0deg);
+            }
+            88% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.04) translateY(-10px);
+            }
+        }
+
+        /* Pop-in stages following first clip sequence */
+        body.has-intro .stage-enter-nav {
+            opacity: 0;
+            transform: translateY(-16px);
+            animation: applePopInDown 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.95s forwards;
+        }
+
+        body.has-intro .stage-enter-hero {
+            opacity: 0;
+            transform: translateY(22px);
+            animation: applePopInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.05s forwards;
+        }
+
+        body.has-intro .stage-enter-card {
+            opacity: 0;
+            transform: translateY(26px);
+            animation: applePopInUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 1.15s forwards;
+        }
+
+        /* If intro has already played during this session, show immediately without pop-up re-trigger */
+        body:not(.has-intro) .stage-enter-nav,
+        body:not(.has-intro) .stage-enter-hero,
+        body:not(.has-intro) .stage-enter-card {
+            opacity: 1;
+            transform: none;
+            animation: none;
+        }
+
+        @keyframes applePopInDown {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes applePopInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================= FLOATING NAVIGATION BAR ================= */
+        .nav-wrapper {
+            position: fixed;
+            top: 16px;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0 24px;
+        }
+
+        .navbar {
+            max-width: 1220px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--nav-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--nav-border);
+            border-radius: var(--radius-full);
+            padding: 10px 18px 10px 22px;
+            box-shadow: var(--shadow-subtle);
+            transition: var(--transition-smooth);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .brand-meta {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand__name {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--text-primary);
+            letter-spacing: -0.03em;
+        }
+
+        .brand__tagline {
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: var(--accent-forest);
+            margin-top: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: color 0.2s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-forest);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-emerald);
+            transition: width 0.25s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .theme-toggle:hover {
+            background: var(--bg-surface);
+            border-color: var(--border-hover);
+            transform: rotate(15deg);
+        }
+
+        /* ================= BUTTONS ================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 0.88rem;
+            padding: 10px 22px;
+            border-radius: var(--radius-full);
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: var(--accent-forest);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(23, 99, 72, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-deep);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(23, 99, 72, 0.35);
+        }
+
+        [data-theme="dark"] .btn-primary {
+            background: var(--accent-forest);
+            color: #0b1c15;
+            font-weight: 700;
+        }
+
+        [data-theme="dark"] .btn-primary:hover {
+            background: var(--accent-emerald);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-primary);
+            border-color: var(--border-color);
+        }
+
+        .btn-ghost:hover {
+            background: var(--bg-subtle);
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-emerald {
+            background: var(--accent-emerald);
+            color: #0c2017;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(16, 142, 100, 0.28);
+        }
+
+        .btn-emerald:hover {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(16, 142, 100, 0.38);
+        }
+
+        .btn-lg {
+            padding: 14px 28px;
+            font-size: 0.98rem;
+        }
+
+        /* ================= HERO WITH ANIMATED SCENERY & SOFT BOTTOM BLUR FADE ================= */
+        .hero {
+            position: relative;
+            padding: 180px 0 120px;
+            overflow: hidden;
+            background-color: var(--bg-canvas);
+        }
+
+        /* Gentle drifting background scenery */
+        .hero-scenery-layer {
+            position: absolute;
+            inset: -40px;
+            background-image: var(--hero-bg-img);
+            background-size: cover;
+            background-position: center 38%;
+            filter: saturate(0.92) brightness(0.98);
+            transform: scale(1.04);
+            animation: gentleSceneryDrift 32s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: 1;
+            transition: background-image 0.5s ease;
+        }
+
+        [data-theme="dark"] .hero-scenery-layer {
+            filter: saturate(0.85) brightness(0.65);
+        }
+
+        @keyframes gentleSceneryDrift {
+            0% {
+                transform: scale(1.04) translate(0, 0);
+            }
+            50% {
+                transform: scale(1.08) translate(-14px, -10px);
+            }
+            100% {
+                transform: scale(1.06) translate(12px, -6px);
+            }
+        }
+
+        /* Smooth layered overlay & soft bottom blur-fade */
+        .hero-overlay-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: linear-gradient(
+                180deg,
+                var(--hero-overlay-top) 0%,
+                var(--hero-overlay-mid) 60%,
+                var(--hero-overlay-bottom) 100%
+            );
+        }
+
+        .hero-bottom-soft-blur {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 140px;
+            z-index: 3;
+            pointer-events: none;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            mask-image: linear-gradient(to bottom, transparent 0%, black 75%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 75%);
+            background: linear-gradient(to bottom, transparent, var(--bg-canvas));
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            align-items: center;
+            gap: 60px;
+            position: relative;
+            z-index: 4;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: var(--accent-soft);
+            color: var(--accent-forest);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-full);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .badge-pill .dot {
+            width: 7px;
+            height: 7px;
+            background: var(--accent-emerald);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px var(--accent-emerald);
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.8rem, 4.8vw, 4.2rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.08;
+            color: var(--text-primary);
+            margin: 18px 0 22px;
+        }
+
+        .hero-title .gradient-text {
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-forest) 50%, var(--accent-emerald) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            margin-bottom: 34px;
+            max-width: 580px;
+        }
+
+        .hero-cta {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+
+        .hero-trust-badges {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .trust-item .icon {
+            color: var(--accent-forest);
+        }
+
+        /* Hero Graphic Card */
+        .hero-graphic {
+            position: relative;
+        }
+
+        .hero-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-elevated);
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .hero-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-hover);
+        }
+
+        .hero-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .hero-card-title {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .pulse-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--accent-forest);
+            background: var(--accent-soft);
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+        }
+
+        .pulse-indicator .live-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent-emerald);
+            border-radius: 50%;
+            animation: pulse-ring 2s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(71, 190, 148, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(71, 190, 148, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(71, 190, 148, 0); }
+        }
+
+        .hero-metric-box {
+            background: var(--bg-subtle);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .metric-label {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .metric-amount {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin: 6px 0 4px;
+        }
+
+        .metric-sub {
+            font-size: 0.78rem;
+            color: var(--accent-forest);
+            font-weight: 600;
+        }
+
+        .hero-flow-preview {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .flow-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 14px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+        }
+
+        .flow-dept {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .flow-hash {
+            font-family: ui-monospace, SFMono-Regular, monospace;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+
+        .flow-status {
+            padding: 3px 8px;
+            border-radius: var(--radius-full);
+            background: var(--accent-soft);
+            color: var(--accent-forest);
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .floating-badge {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: var(--bg-surface);
+            padding: 12px 18px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 3;
+        }
+
+        .badge-icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--accent-soft);
+            color: var(--accent-forest);
+            display: grid;
+            place-items: center;
+        }
+
+        .badge-text-primary {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .badge-text-secondary {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        /* ================= ABOUT SECTION ================= */
+        .about-section {
+            padding: 110px 0;
+            background: var(--bg-canvas);
+            position: relative;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 740px;
+            margin: 0 auto 56px;
+        }
+
+        .section-header .badge-pill {
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 3.4vw, 2.75rem);
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-bottom: 50px;
+        }
+
+        .pillar-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 36px 30px;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card);
+            border-color: var(--accent-emerald);
+        }
+
+        .pillar-icon-box {
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--accent-forest), var(--accent-deep));
+            color: #ffffff;
+            display: grid;
+            place-items: center;
+            margin-bottom: 22px;
+            box-shadow: 0 6px 16px rgba(23, 99, 72, 0.2);
+        }
+
+        .pillar-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .pillar-desc {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .pillar-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 18px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .pillar-features li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pillar-features li .icon {
+            color: var(--accent-emerald);
+        }
+
+        .tech-banner {
+            background: linear-gradient(135deg, var(--bg-surface), var(--bg-subtle));
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 44px 50px;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            align-items: center;
+            gap: 40px;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .tech-banner-content h3 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .tech-banner-content p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.65;
+        }
+
+        .tech-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .tech-stat-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 18px 22px;
+        }
+
+        .tech-stat-num {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent-forest);
+            display: block;
+        }
+
+        .tech-stat-desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        /* ================= WORKFLOW SECTION ================= */
+        .process-section {
+            padding: 110px 0;
+            background: var(--bg-subtle);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .step-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            transition: var(--transition-smooth);
+        }
+
+        .step-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card);
+            border-color: var(--accent-emerald);
+        }
+
+        .step-number-tag {
+            font-family: var(--font-display);
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: var(--accent-forest);
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            display: inline-block;
+            background: var(--accent-soft);
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+        }
+
+        .step-icon-wrap {
+            color: var(--accent-forest);
+            margin-bottom: 18px;
+        }
+
+        .step-card-title {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .step-card-desc {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ================= COMMUNITY & STAKEHOLDERS ================= */
+        .community-section {
+            padding: 110px 0;
+            background: var(--bg-canvas);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .community-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .community-content h2 {
+            font-family: var(--font-display);
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+
+        .community-content p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .stakeholder-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .stakeholder-card {
+            display: flex;
+            gap: 18px;
+            padding: 18px;
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+        }
+
+        .stakeholder-card:hover {
+            transform: translateX(4px);
+            border-color: var(--accent-emerald);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .stakeholder-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            background: var(--accent-soft);
+            color: var(--accent-forest);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .stakeholder-info h4 {
+            font-family: var(--font-display);
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .stakeholder-info p {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .audit-portal-preview {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            box-shadow: var(--shadow-elevated);
+        }
+
+        .audit-portal-preview h3 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .audit-portal-preview p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .search-demo-box {
+            display: flex;
+            align-items: center;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 6px 6px 6px 14px;
+            margin-bottom: 22px;
+        }
+
+        .search-demo-box span {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            flex-grow: 1;
+            font-family: ui-monospace, SFMono-Regular, monospace;
+        }
+
+        .verification-checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .check-item .icon {
+            color: var(--accent-emerald);
+        }
+
+        /* ================= TEAM 12 SECTION (CONSISTENT HEAD-AND-SHOULDERS FRAMING) ================= */
+        .team-section {
+            padding: 110px 0;
+            background: var(--bg-subtle);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .team-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 38px 28px 32px;
+            box-shadow: var(--shadow-subtle);
+            text-align: center;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-card);
+            border-color: var(--accent-emerald);
+        }
+
+        /* Circular Frame with clean overflow clipping */
+        .team-avatar-frame {
+            position: relative;
+            width: 104px;
+            height: 104px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--accent-forest), var(--accent-emerald));
+            box-shadow: 0 8px 24px rgba(23, 99, 72, 0.22);
+            margin-bottom: 20px;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .team-avatar-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            background: var(--bg-subtle);
+            border: 2px solid var(--bg-surface);
+            transition: transform 0.35s ease;
+        }
+
+        /* 
+           Adjust Renz's photo framing/scale so his head-and-shoulders match Kent & Kelsey.
+           Kent & Kelsey's portraits are already close; zooming Renz 1.48x and centering 
+           his upper chest/head levels out the scale across all three.
+        */
+        .team-avatar-img.avatar-renz {
+            object-position: center 18%;
+            transform: scale(1.48);
+            transform-origin: center 20%;
+        }
+
+        .team-avatar-img.avatar-kent {
+            object-position: center top;
+        }
+
+        .team-avatar-img.avatar-kelsey {
+            object-position: center top;
+        }
+
+        .team-avatar-fallback {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-forest), var(--accent-deep));
+            color: #ffffff;
+            border: 2px solid var(--bg-surface);
+        }
+
+        .team-avatar-img.is-failed {
+            display: none;
+        }
+
+        .team-avatar-img.is-failed + .team-avatar-fallback {
+            display: flex;
+        }
+
+        .team-name {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .team-role {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent-forest);
+            background: var(--accent-soft);
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            margin-bottom: 16px;
+        }
+
+        .team-bio {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .team-badges {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: auto;
+        }
+
+        .team-tag {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            padding: 3px 9px;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+        }
+
+        /* ================= FOOTER & CALL TO ACTION ================= */
+        .cta-section {
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-color);
+            padding: 85px 0 65px;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.2rem, 3.8vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+            margin-bottom: 18px;
+        }
+
+        .cta-desc {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            margin-bottom: 34px;
+        }
+
+        .cta-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .footer {
+            background: var(--bg-canvas);
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 38px 0;
+            font-size: 0.84rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-brand {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-forest);
+        }
+
+        /* ================= SCROLL ANIMATION SYSTEM ================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.12s; }
+        .reveal-delay-2 { transition-delay: 0.22s; }
+        .reveal-delay-3 { transition-delay: 0.32s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            * { animation: none !important; transition: none !important; }
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .stage-enter-nav, .stage-enter-hero, .stage-enter-card { opacity: 1 !important; transform: none !important; }
+            #intro-overlay { display: none !important; }
+            .hero-scenery-layer { animation: none !important; }
+        }
+
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 50px; }
+            .pillars-grid, .steps-container, .team-grid { grid-template-columns: repeat(2, 1fr); }
+            .tech-banner { grid-template-columns: 1fr; padding: 34px; }
+            .community-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 680px) {
+            .nav-wrapper { top: 10px; padding: 0 12px; }
+            .navbar { padding: 8px 14px; }
+            .brand__name { font-size: 1.15rem; }
+            .hero { padding: 140px 0 70px; }
+            .pillars-grid, .steps-container, .team-grid { grid-template-columns: 1fr; }
+            .tech-stats { grid-template-columns: 1fr; }
+            .hero-card { padding: 22px; }
+            .floating-badge { display: none; }
+            .cta-actions { flex-direction: column; width: 100%; }
+            .cta-actions .btn { width: 100%; }
+            .footer-content { flex-direction: column; text-align: center; }
+            .team-avatar-frame { width: 96px; height: 96px; }
+        }
+    </style>
+</head>
+<body class="has-intro">
+
+    <!-- ================= INTRO SEQUENCE (RUNS ONLY ONCE PER SESSION TO PREVENT POP-UP LOOPS) ================= -->
+    <div id="intro-overlay" aria-hidden="true">
+        <div class="intro-stage">
+            <div class="intro-logo-box">✦</div>
+            <span class="intro-title">UniTrust</span>
+        </div>
+    </div>
+
+    <!-- ================= FLOATING HEADER (STAGE-ENTER-NAV) ================= -->
+    <div class="nav-wrapper stage-enter-nav">
+        <header class="navbar">
+            <a href="index.html" class="brand" aria-label="UniTrust Homepage">
+                <span class="logo-mark nav-logo-mark">✦</span>
+                <div class="brand-meta">
+                    <span class="brand__name">UniTrust</span>
+                    <span class="brand__tagline">Universal Allocating System</span>
+                </div>
+            </a>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#workflow">How It Works</a></li>
+                    <li><a href="#community">Governance</a></li>
+                    <li><a href="#team">Team 12</a></li>
+                    <li><a href="dashboard.html">Public Portal</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle light and dark theme">
+                    <span class="icon" id="theme-icon-container">
+                        <!-- Lucide: Moon -->
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                        </svg>
+                    </span>
+                </button>
+                <a href="login.html" class="btn btn-ghost" id="portal-login-btn">Log In</a>
+            </div>
+        </header>
+    </div>
+
+    <!-- ================= HERO SECTION WITH LIVE SCENERY & SOFT BOTTOM BLUR FADE ================= -->
+    <section class="hero">
+        <!-- Live gentle drifting background layer -->
+        <div class="hero-scenery-layer" aria-hidden="true"></div>
+        <!-- Gradient overlay -->
+        <div class="hero-overlay-layer" aria-hidden="true"></div>
+        <!-- Soft bottom blur transition -->
+        <div class="hero-bottom-soft-blur" aria-hidden="true"></div>
+
+        <div class="container hero-grid">
+            <!-- Left Hero Content (Stage Enter Hero) -->
+            <div class="hero-content stage-enter-hero">
+                <div class="badge-pill">
+                    <span class="dot"></span>
+                    Universal Allocating System
+                </div>
+
+                <h1 class="hero-title">
+                    Institutional finance, made <span class="gradient-text">verifiable & open.</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    A blockchain-inspired transparency and multi-party verification framework. Monitor category allocations, verify expenditure legitimacy, and inspect public records in real time.
+                </p>
+
+                <div class="hero-cta">
+                    <a href="dashboard.html" class="btn btn-emerald btn-lg">
+                        <span>Explore Public Dashboard</span>
+                        <span class="icon icon-sm">
+                            <!-- Lucide: ArrowRight -->
+                            <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </span>
+                    </a>
+                    <a href="tracking.html" class="btn btn-ghost btn-lg">
+                        <span>Track Request</span>
+                    </a>
+                </div>
+
+                <div class="hero-trust-badges">
+                    <div class="trust-item">
+                        <span class="icon icon-md">
+                            <!-- Lucide: Lock -->
+                            <svg viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </span>
+                        <span>Tamper-Evident Ledger</span>
+                    </div>
+                    <div class="trust-item">
+                        <span class="icon icon-md">
+                            <!-- Lucide: CheckCircle2 -->
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                        </span>
+                        <span>Multi-Signature Sign-off</span>
+                    </div>
+                    <div class="trust-item">
+                        <span class="icon icon-md">
+                            <!-- Lucide: Scale -->
+                            <svg viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+                        </span>
+                        <span>Public Oversight</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Hero Card (Stage Enter Card) -->
+            <div class="hero-graphic stage-enter-card">
+                <div class="hero-card">
+                    <div class="hero-card-header">
+                        <span class="hero-card-title">Sample Preview (Not Live Data)</span>
+                        <div class="pulse-indicator">
+                            Illustration
+                        </div>
+                    </div>
+
+                    <div class="hero-metric-box">
+                        <p class="metric-label">Sample Allocated Budget</p>
+                        <p class="metric-amount" data-countup>₱42,850,000.00</p>
+                        <p class="metric-sub">Example figures only. See the Public Dashboard.</p>
+                    </div>
+
+                    <div class="hero-flow-preview">
+                        <div class="flow-item">
+                            <div>
+                                <div class="flow-dept">Engineering Research Group</div>
+                                <div class="flow-hash">REF: UT-2026-0891 · Laboratory Upgrades</div>
+                            </div>
+                            <span class="flow-status">Sample: Approved</span>
+                        </div>
+                        <div class="flow-item">
+                            <div>
+                                <div class="flow-dept">Computing Infrastructure</div>
+                                <div class="flow-hash">REF: UT-2026-0892 · Cloud Services</div>
+                            </div>
+                            <span class="flow-status">Sample: Verified</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="floating-badge">
+                    <div class="badge-icon-box">
+                        <span class="logo-mark" style="width: 26px; height: 26px; font-size: 1rem; border-radius: 7px; background: transparent; box-shadow: none;">✦</span>
+                    </div>
+                    <div>
+                        <p class="badge-text-primary">CADENA-Inspired Architecture</p>
+                        <p class="badge-text-secondary">Zero unilateral record deletion</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT SECTION ================= -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="badge-pill">Architectural Design</div>
+                <h2 class="section-title">Institutional Integrity by Design</h2>
+                <p class="section-desc">
+                    UniTrust connects central administrators, departments, auditors, and community stakeholders using an immutable audit trail and rigid budget envelope validation.
+                </p>
+            </div>
+
+            <div class="pillars-grid">
+                <!-- Pillar 1 -->
+                <div class="pillar-card reveal">
+                    <div class="pillar-icon-box">
+                        <span class="icon icon-lg">
+                            <!-- Lucide: BarChart3 -->
+                            <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                        </span>
+                    </div>
+                    <h3 class="pillar-title">Budget Envelopes</h3>
+                    <p class="pillar-desc">
+                        Strict programmatic ceilings prevent deficit spending across statutory university fund categories: Personnel Services, MOOE, and Capital Outlay.
+                    </p>
+                    <ul class="pillar-features">
+                        <li>
+                            <span class="icon icon-sm"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+                            <span>Real-time envelope caps</span>
+                        </li>
+                        <li>
+                            <span class="icon icon-sm"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+                            <span>Departmental compartmentalization</span>
+                        </li>
+                        <li>
+                            <span class="icon icon-sm"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+                            <span>Automated deficit warnings</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="pillar-card reveal reveal-delay-1">
+                    <div class="pillar-icon-box">
+                        <span class="icon icon-lg">
+                            <!-- Lucide: Link2 -->
+                            <svg viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></svg>
+                        </span>
+                    </div>
+                    <h3 class="pillar-title">Tamper-Evident Ledger</h3>
+                    <p class="pillar-desc">
+                        Every approved transaction receives an SHA-256 cryptographic sequence hash linked to prior blocks. Entries cannot be covertly edited or deleted.
+                    </p>
+                    <ul class="pillar-features">
+                        <li>
+                            <span class="icon icon-sm"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+                            <span>Chronological block sequence IDs</span>
+                        </li>
+                        <li>
+                            <span class="icon icon-sm"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+                            <span>Cryptographic hash chain validation</span>
+                        </li>
+                        <li>
+                            <span class="icon icon-sm"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+                            <span>Non-repudiation audit logs</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="pillar-card reveal reveal-delay-2">
+                    <div class="pillar-icon-box">
+                        <span class="icon icon-lg">
+                            <!-- Lucide: FileCheck2 -->
+                            <svg viewBox="0 0 24 24"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m3 15 2 2 4-4"/></svg>
+                        </span>
+                    </div>
+                    <h3 class="pillar-title">Multi-Signature Workflow</h3>
+                    <p class="pillar-desc">
+                        Requires multi-tier sign-off before funds are disbursed: Department creation, internal Auditor scrutiny with receipt checking, and Administrator authorization.
+                    </p>
+                    <ul class="pillar-features">
+                        <li>
+                            <span class="icon icon-sm"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+                            <span>Mandatory quote & receipt proof</span>
+                        </li>
+                        <li>
+                            <span class="icon icon-sm"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+                            <span>Auditor revision return loop</span>
+                        </li>
+                        <li>
+                            <span class="icon icon-sm"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+                            <span>Timestamped reviewer attribution</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tech Details Banner -->
+            <div class="tech-banner reveal">
+                <div class="tech-banner-content">
+                    <h3>Engineered for Transparent Resource Stewardship</h3>
+                    <p>
+                        Developed under Team 12, UniTrust establishes a practical standard for open public administration, safeguarding community trust and fiscal accountability.
+                    </p>
+                </div>
+                <div class="tech-stats">
+                    <div class="tech-stat-card">
+                        <span class="tech-stat-num" data-countup>100%</span>
+                        <span class="tech-stat-desc">Verifiable Logs</span>
+                    </div>
+                    <div class="tech-stat-card">
+                        <span class="tech-stat-num">3-Tier</span>
+                        <span class="tech-stat-desc">Verification System</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS / WORKFLOW ================= -->
+    <section class="process-section" id="workflow">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="badge-pill">Verification Pipeline</div>
+                <h2 class="section-title">How Every Transaction Moves</h2>
+                <p class="section-desc">
+                    A clear, transparent lifecycle ensuring that no fund disbursement occurs without dual verification and immutable ledger commitment.
+                </p>
+            </div>
+
+            <div class="steps-container">
+                <!-- Step 1 -->
+                <div class="step-card reveal">
+                    <span class="step-number-tag">Phase 01</span>
+                    <div class="step-icon-wrap">
+                        <span class="icon icon-xl">
+                            <!-- Lucide: FileText -->
+                            <svg viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>
+                        </span>
+                    </div>
+                    <h4 class="step-card-title">1. Submission</h4>
+                    <p class="step-card-desc">
+                        Authorized department officers submit a fund request containing project specifications, required amounts, and valid proof of quote or procurement docs.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-card reveal reveal-delay-1">
+                    <span class="step-number-tag">Phase 02</span>
+                    <div class="step-icon-wrap">
+                        <span class="icon icon-xl">
+                            <!-- Lucide: SearchCheck -->
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="m8 11 2 2 4-4"/></svg>
+                        </span>
+                    </div>
+                    <h4 class="step-card-title">2. Audit Review</h4>
+                    <p class="step-card-desc">
+                        Internal auditors inspect submitted paperwork, itemizations, and compliance before approving or returning the file for department revisions.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-card reveal reveal-delay-2">
+                    <span class="step-number-tag">Phase 03</span>
+                    <div class="step-icon-wrap">
+                        <span class="icon icon-xl">
+                            <!-- Lucide: CheckSquare -->
+                            <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        </span>
+                    </div>
+                    <h4 class="step-card-title">3. Admin Approval</h4>
+                    <p class="step-card-desc">
+                        Senior administration reviews verified claims against current budget envelope availability to execute final authorization.
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="step-card reveal reveal-delay-3">
+                    <span class="step-number-tag">Phase 04</span>
+                    <div class="step-icon-wrap">
+                        <span class="icon icon-xl">
+                            <!-- Lucide: Layers -->
+                            <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                        </span>
+                    </div>
+                    <h4 class="step-card-title">4. Ledger Seal</h4>
+                    <p class="step-card-desc">
+                        Approved transactions are permanently sealed with an SHA-256 hash block, updating the public dashboard and transaction tracking indexes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= COMMUNITY & STAKEHOLDER ENGAGEMENT ================= -->
+    <section class="community-section" id="community">
+        <div class="container community-grid">
+            <div class="community-content reveal">
+                <div class="badge-pill">Public Oversight</div>
+                <h2>Civic Empowerment through Open Data</h2>
+                <p>
+                    UniTrust provides the entire institution—students, faculty, administrative personnel, and oversight bodies—the tools to independently inspect financial operations and confirm resource alignment.
+                </p>
+
+                <div class="stakeholder-list">
+                    <div class="stakeholder-card">
+                        <div class="stakeholder-icon">
+                            <span class="icon icon-md">
+                                <!-- Lucide: GraduationCap -->
+                                <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                            </span>
+                        </div>
+                        <div class="stakeholder-info">
+                            <h4>Student & Council Monitoring</h4>
+                            <p>Students can query the status of organizational budgets, facility improvements, and equipment acquisitions.</p>
+                        </div>
+                    </div>
+
+                    <div class="stakeholder-card">
+                        <div class="stakeholder-icon">
+                            <span class="icon icon-md">
+                                <!-- Lucide: Building2 -->
+                                <svg viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+                            </span>
+                        </div>
+                        <div class="stakeholder-info">
+                            <h4>Faculty & Department Heads</h4>
+                            <p>Seamlessly track departmental requisitions without getting lost in paper silos or administrative backlog.</p>
+                        </div>
+                    </div>
+
+                    <div class="stakeholder-card">
+                        <div class="stakeholder-icon">
+                            <span class="icon icon-md">
+                                <!-- Lucide: ShieldAlert -->
+                                <svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                            </span>
+                        </div>
+                        <div class="stakeholder-info">
+                            <h4>Auditors & Public Watchdogs</h4>
+                            <p>Instant access to immutable ledger blocks and chain-verification tools to eliminate ghost expenses or unauthorized shifts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="audit-portal-preview reveal reveal-delay-1">
+                <div class="badge-pill" style="margin-bottom: 16px;">
+                    Public Ledger Explorer
+                </div>
+                <h3>Search Any Transaction Without An Account</h3>
+                <p>
+                    Transparency requires zero friction. Anyone can enter a transaction reference number or inspect block integrity directly from the public viewer.
+                </p>
+
+                <div class="search-demo-box">
+                    <span>Example: UT-2026-001</span>
+                    <a href="tracking.html" class="btn btn-emerald" style="padding: 7px 16px; font-size: 0.78rem;">Inspect</a>
+                </div>
+
+                <div class="verification-checklist">
+                    <div class="check-item">
+                        <span class="icon icon-sm"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+                        <span>Open ledger inspection without paywalls or logins</span>
+                    </div>
+                    <div class="check-item">
+                        <span class="icon icon-sm"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+                        <span>Instant cryptographic verification of chain state</span>
+                    </div>
+                    <div class="check-item">
+                        <span class="icon icon-sm"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+                        <span>Real-time budget utilization statistics across departments</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TEAM 12 SECTION (CONSISTENT HEAD-AND-SHOULDERS FRAMING) ================= -->
+    <section class="team-section" id="team">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="badge-pill">The Builders</div>
+                <h2 class="section-title">Designed & Built by Team 12</h2>
+                <p class="section-desc">
+                    Universal Allocating System · Passionate about transparent systems, secure distributed architecture, and dependable software engineering.
+                </p>
+            </div>
+
+            <div class="team-grid">
+                <!-- Renz Moen S. Galido (Zoom & crop adjusted to head-and-shoulders) -->
+                <div class="team-card reveal">
+                    <div class="team-avatar-frame">
+                        <img
+                            src="https://i.imgur.com/6eI95LT.jpeg"
+                            alt="Renz Moen S. Galido"
+                            class="team-avatar-img avatar-renz"
+                            loading="lazy"
+                            onerror="this.classList.add('is-failed')"
+                        >
+                        <div class="team-avatar-fallback">RG</div>
+                    </div>
+                    <h3 class="team-name">Renz Moen S. Galido</h3>
+                    <span class="team-role">Project Lead & Architecture</span>
+                    <p class="team-bio">
+                        Directs platform architecture, system design specifications, and seamless workflow integration between institutional stakeholders.
+                    </p>
+                    <div class="team-badges">
+                        <span class="team-tag">System Design</span>
+                        <span class="team-tag">Governance</span>
+                        <span class="team-tag">Frontend Arch</span>
+                    </div>
+                </div>
+
+                <!-- Kent Rowen L. Reyes -->
+                <div class="team-card reveal reveal-delay-1">
+                    <div class="team-avatar-frame">
+                        <img
+                            src="https://i.imgur.com/Qn9PKC9.jpeg"
+                            alt="Kent Rowen L. Reyes"
+                            class="team-avatar-img avatar-kent"
+                            loading="lazy"
+                            onerror="this.classList.add('is-failed')"
+                        >
+                        <div class="team-avatar-fallback">KR</div>
+                    </div>
+                    <h3 class="team-name">Kent Rowen L. Reyes</h3>
+                    <span class="team-role">Data Security & Backend</span>
+                    <p class="team-bio">
+                        Engineers the cryptographic hashing engine, ledger security rules, session authentication protocols, and database consistency mechanisms.
+                    </p>
+                    <div class="team-badges">
+                        <span class="team-tag">Cryptography</span>
+                        <span class="team-tag">Ledger Security</span>
+                        <span class="team-tag">Backend Dev</span>
+                    </div>
+                </div>
+
+                <!-- Kelsey Leigh Cebrero -->
+                <div class="team-card reveal reveal-delay-2">
+                    <div class="team-avatar-frame">
+                        <img
+                            src="https://i.imgur.com/SbpSFLi.jpeg"
+                            alt="Kelsey Leigh Cebrero"
+                            class="team-avatar-img avatar-kelsey"
+                            loading="lazy"
+                            onerror="this.classList.add('is-failed')"
+                        >
+                        <div class="team-avatar-fallback">KC</div>
+                    </div>
+                    <h3 class="team-name">Kelsey Leigh Cebrero</h3>
+                    <span class="team-role">Product UX & Quality Assurance</span>
+                    <p class="team-bio">
+                        Shapes interface clarity, accessible navigation patterns, audit flow usability, and comprehensive platform validation.
+                    </p>
+                    <div class="team-badges">
+                        <span class="team-tag">UI/UX Design</span>
+                        <span class="team-tag">Audit Workflow</span>
+                        <span class="team-tag">Quality Assurance</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= BOTTOM CALL TO ACTION ================= -->
+    <section class="cta-section">
+        <div class="container cta-content reveal">
+            <h2 class="cta-title">Ready to experience open fiscal governance?</h2>
+            <p class="cta-desc">
+                Inspect public allocations, trace requisition lifecycles, or log into your authorized department staff terminal to submit verification requests.
+            </p>
+            <div class="cta-actions">
+                <a href="dashboard.html" class="btn btn-emerald btn-lg">View Public Financial Dashboard</a>
+                <a href="login.html" class="btn btn-ghost btn-lg">Authorized Staff Portal</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div>
+                <p class="footer-brand">UniTrust · Universal Allocating System</p>
+                <p>© 2026 Team 12. University Financial Transparency & Governance Platform.</p>
+            </div>
+            <div class="footer-links">
+                <a href="dashboard.html">Public Dashboard</a>
+                <a href="ledger.html">Ledger Chain</a>
+                <a href="tracking.html">Track Requisition</a>
+                <a href="login.html">Staff Sign In</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= CLIENT JAVASCRIPT ================= -->
+    <script>
+        (function initLandingPage() {
+            // 1. Session-based Intro Management (runs only on fresh first entry, prevents popups when navigating back)
+            const INTRO_SHOWN_KEY = "unitrust_intro_shown";
+            const introOverlay = document.getElementById("intro-overlay");
+            const hasSeenIntro = sessionStorage.getItem(INTRO_SHOWN_KEY);
+
+            if (hasSeenIntro) {
+                // Return navigation: remove intro instantly without re-playing or popping up
+                document.body.classList.remove("has-intro");
+                if (introOverlay) {
+                    introOverlay.remove();
+                }
+            } else {
+                // First session entry: play snappy entrance and store flag
+                document.body.classList.add("has-intro");
+                sessionStorage.setItem(INTRO_SHOWN_KEY, "true");
+
+                if (introOverlay) {
+                    setTimeout(() => {
+                        introOverlay.classList.add("intro-hidden");
+                        setTimeout(() => {
+                            introOverlay.remove();
+                            document.body.classList.remove("has-intro");
+                        }, 400);
+                    }, 1100);
+                }
+            }
+
+            // 2. Dual Theme Management (Light / Dark with localStorage & OS preference)
+            const themeToggleBtn = document.getElementById("theme-toggle-btn");
+            const themeIconContainer = document.getElementById("theme-icon-container");
+
+            function updateThemeIcon(theme) {
+                if (!themeIconContainer) return;
+                if (theme === "dark") {
+                    // Lucide: Sun icon
+                    themeIconContainer.innerHTML = `
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v2"/><path d="M12 20v2"/>
+                            <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+                            <path d="M2 12h2"/><path d="M20 12h2"/>
+                            <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+                        </svg>
+                    `;
+                } else {
+                    // Lucide: Moon icon
+                    themeIconContainer.innerHTML = `
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                        </svg>
+                    `;
+                }
+            }
+
+            function applyTheme(theme) {
+                document.documentElement.setAttribute("data-theme", theme);
+                localStorage.setItem("unitrust_theme", theme);
+                updateThemeIcon(theme);
+            }
+
+            function initTheme() {
+                const savedTheme = localStorage.getItem("unitrust_theme");
+                if (savedTheme) {
+                    applyTheme(savedTheme);
+                } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+                    applyTheme("dark");
+                } else {
+                    applyTheme("light");
+                }
+            }
+
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener("click", () => {
+                    const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
+                    applyTheme(currentTheme === "dark" ? "light" : "dark");
+                });
+            }
+
+            // 3. Active Session Check to streamline staff portal button
+            async function checkActiveSession() {
+                const loginBtn = document.getElementById("portal-login-btn");
+                if (!loginBtn) return;
+
+                const rolePages = {
+                    DEPARTMENT: "request.html",
+                    AUDITOR: "auditor.html",
+                    ADMIN: "approval.html"
+                };
+
+                try {
+                    const response = await fetch("/api/auth/me", { credentials: "include" });
+                    if (!response.ok) return;
+
+                    const user = await response.json();
+                    const role = String(user.role || "").toUpperCase();
+                    if (rolePages[role]) {
+                        loginBtn.href = rolePages[role];
+                        loginBtn.textContent = "Open Portal";
+                    }
+                } catch (error) {
+                    // Client-only / offline preview fallback
+                }
+            }
+
+            // 4. Scroll Reveal Animations (IntersectionObserver)
+            function initScrollAnimations() {
+                const revealElements = document.querySelectorAll(".reveal");
+
+                if (!("IntersectionObserver" in window)) {
+                    revealElements.forEach(el => el.classList.add("active"));
+                    return;
+                }
+
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("active");
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    root: null,
+                    threshold: 0.12,
+                    rootMargin: "0px 0px -40px 0px"
+                });
+
+                revealElements.forEach(el => observer.observe(el));
+            }
+
+            // 5. Navbar elevation shadow on scroll
+            function initNavScroll() {
+                const nav = document.querySelector(".navbar");
+                if (!nav) return;
+                window.addEventListener("scroll", () => {
+                    if (window.scrollY > 40) {
+                        nav.style.boxShadow = "var(--shadow-card)";
+                    } else {
+                        nav.style.boxShadow = "var(--shadow-subtle)";
+                    }
+                }, { passive: true });
+            }
+
+            // 6. Smooth count-up for numbers marked with data-countup
+            function initCountUps() {
+                const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                if (reduceMotion || !("IntersectionObserver" in window)) return;
+
+                function countUp(element) {
+                    const finalText = element.textContent;
+                    const match = finalText.match(/\d[\d,]*(\.\d+)?/);
+                    if (!match) return;
+
+                    const target = Number(match[0].replace(/,/g, ""));
+                    const decimals = match[1] ? match[1].length - 1 : 0;
+                    const prefix = finalText.slice(0, match.index);
+                    const suffix = finalText.slice(match.index + match[0].length);
+                    const duration = 1400;
+                    let start = null;
+
+                    function frame(now) {
+                        if (start === null) start = now;
+                        const progress = Math.min(1, (now - start) / duration);
+                        if (progress === 1) {
+                            element.textContent = finalText;
+                            return;
+                        }
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        const value = (target * eased).toLocaleString("en-US", {
+                            minimumFractionDigits: decimals,
+                            maximumFractionDigits: decimals
+                        });
+                        element.textContent = prefix + value + suffix;
+                        requestAnimationFrame(frame);
+                    }
+
+                    requestAnimationFrame(frame);
+                }
+
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (!entry.isIntersecting) return;
+                        obs.unobserve(entry.target);
+                        countUp(entry.target);
+                    });
+                }, { threshold: 0.4 });
+
+                document.querySelectorAll("[data-countup]").forEach(el => observer.observe(el));
+            }
+
+            document.addEventListener("DOMContentLoaded", () => {
+                initTheme();
+                initCountUps();
+                checkActiveSession();
+                initScrollAnimations();
+                initNavScroll();
+            });
+        })();
+    </script>
+</body>
+</html>
