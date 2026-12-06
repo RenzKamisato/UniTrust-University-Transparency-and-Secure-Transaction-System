@@ -1,204 +1,110 @@
-<div align="center">
+# UniTrust
+## University Transparency and Secure Transaction System
 
-# 🎓 UniTrust
-### University Transparency and Secure Transaction System
+UniTrust is a university fund-request and financial-transparency application developed as an Object-Oriented Programming (OOP) project. It provides a public-facing financial dashboard, request tracking, role-based staff workflows, and a hash-linked ledger for recording and reviewing transactions.
 
-*Clear funds. Honest transactions. A more trusting university community.* 💖
+**Institution:** Batangas State University – The National Engineering University, Alangilan Campus  
+**Course:** OOP 101  
+**Team:** Team 12 – OOPZ OOPZ OOPZ
 
-<br>
+## Main features
 
-![Java](https://img.shields.io/badge/Backend-Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![MySQL](https://img.shields.io/badge/Database-MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Frontend](https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JS-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![Course](https://img.shields.io/badge/Course-OOP%20101-FF69B4?style=for-the-badge)
-![Focus](https://img.shields.io/badge/Focus-Audit%20%26%20Trust-7C3AED?style=for-the-badge)
+- Public dashboard for viewing university financial information.
+- Fund-request submission and request-status tracking.
+- Role-based workflows for Students, Department Heads, Auditors, and Admin Officers.
+- Budget and allocation management.
+- Hash-linked ledger records that help reveal changes to recorded entries.
+- Java HTTP server with a MySQL database connection.
 
-[About](#-about) •
-[Features](#-features) •
-[Architecture](#-architecture) •
-[Database](#-database) •
-[Getting Started](#-getting-started) •
-[Team](#-team)
+## Technology stack
 
-</div>
+| Layer | Technology |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Java 21 |
+| Database | MySQL |
+| Database connectivity | MySQL Connector/J |
+| Containerization | Docker |
 
----
-
-## 🌸 About
-
-**UniTrust** is a university budget transparency system built as an **Object-Oriented Programming (OOP)** project. It makes the handling of budget allocations, fund requests, and transaction verification **clear, traceable, and tamper-evident**.
-
-Every important record is chained together using a blockchain-style ledger, so any change to past data can be detected, which makes auditing simple and trustworthy.
-
----
-
-## ✨ Features
-
-| | Feature | Description |
-|---|---|---|
-| 🔍 | **Transparent Budgeting** | Budget envelopes and department allocations are easy to follow from top to bottom. |
-| 📝 | **Fund Request Workflow** | Submit, review, and track fund requests with supporting documents. |
-| 🔗 | **Tamper-Evident Ledger** | Records are stored as hashed blocks, so edits to past entries are detectable. |
-| 👥 | **Role-Based Design** | Students, Department Heads, Admin Officers, and Auditors each have their own responsibilities. |
-| 🔐 | **Security-First Practices** | Hashing utilities and environment-based credentials keep secrets out of source code. |
-| 🖥️ | **Backend + Frontend** | Java OOP backend paired with an HTML web interface. |
-
----
-
-## 🗺️ Architecture
+## Repository structure
 
 ```text
-┌───────────────────────────────────────────────────────────────┐
-│                      🖥️  FRONTEND LAYER                       │
-│                  UniTrustHTML (HTML / CSS / JS)               │
-└───────────────────────────────┬───────────────────────────────┘
-                                │  requests / interactions
-                                ▼
-┌───────────────────────────────────────────────────────────────┐
-│                     ☕  BACKEND (JAVA OOP)                     │
-│                                                               │
-│   👥 Users & Roles      ⚙️ Core Services      🔐 Data & Security │
-│   ─────────────────     ────────────────      ─────────────── │
-│   User                  BudgetService         Block           │
-│   Student               RequestService        HashUtil        │
-│   AdminOfficer          UniversityCatalog     DBConnection    │
-│   DepartmentHead        FundAllocation        Json            │
-│   Auditor               FundRequest                           │
-└───────────────────────────────┬───────────────────────────────┘
-                                │  JDBC (SSL)
-                                ▼
-┌───────────────────────────────────────────────────────────────┐
-│                  🗄️  MySQL DATABASE (cloud-hosted)             │
-└───────────────────────────────────────────────────────────────┘
-```
-
----
-
-## 🧩 OOP Components
-
-- **👥 Users & Actors:** `User`, `Student`, `AdminOfficer`, `DepartmentHead`, `Auditor` represent the different people using the system and what each is allowed to do.
-- **💰 Funds & Requests:** `FundAllocation`, `FundRequest`, `BudgetService`, `RequestService`, `UniversityCatalog` manage budgets, requests, and catalog records.
-- **🔐 Security & Data:** `Block`, `HashUtil`, `DBConnection`, `Json` handle hashing, ledger integrity, database connectivity, and serialization.
-- **🚀 Entry Point:** `Main.java` is where the backend application starts.
-- **🌐 Frontend:** `UniTrustHTML` contains the user-facing pages.
-
----
-
-## 🗄️ Database
-
-UniTrust stores its data in a MySQL database with the following tables:
-
-| Table | Purpose |
-|---|---|
-| `users` | System accounts and their roles |
-| `budget_envelopes` | Top-level budget pools |
-| `department_allocations` | Funds assigned to each department |
-| `fund_requests` | Requests submitted for funding |
-| `request_documents` | Supporting documents attached to requests |
-| `ledger_blocks` | Hash-chained records for audit and verification |
-
----
-
-## 🚀 Getting Started
-
-### 1️⃣ Clone the repository
-
-```bash
-git clone https://github.com/RenzKamisato/UniTrust-University-Transparency-and-Secure-Transaction-System.git
-cd UniTrust-University-Transparency-and-Secure-Transaction-System
-```
-
-### 2️⃣ Configure database credentials
-
-UniTrust reads its database settings from **environment variables**, so passwords are never hard-coded or committed to GitHub.
-
-**Windows (PowerShell):**
-
-```powershell
-$env:DB_URL="jdbc:mysql://<host>:<port>/<database>?sslMode=REQUIRED"
-$env:DB_USER="<your-username>"
-$env:DB_PASSWORD="<your-password>"
-```
-
-**macOS / Linux:**
-
-```bash
-export DB_URL="jdbc:mysql://<host>:<port>/<database>?sslMode=REQUIRED"
-export DB_USER="<your-username>"
-export DB_PASSWORD="<your-password>"
-```
-
-> ⚠️ **Never commit real credentials.** Variables set this way only last for the current terminal session, so run the app from the same window.
-
-### 3️⃣ Compile and run the backend
-
-Make sure the **MySQL Connector/J** driver is on your classpath, then:
-
-```bash
-cd UniTrust_Backend
-javac *.java
-java Main
-```
-
-### 4️⃣ Open the frontend
-
-Open any `.html` file inside the `UniTrustHTML` folder in your browser (or use Live Server in VS Code).
-
----
-
-## 📸 Screenshots
-
-> Add your images to a `screenshots/` folder and update the paths below.
-
-| Section | Preview |
-|---|---|
-| 🏠 Home / Frontend UI | `![Frontend UI](./screenshots/frontend-home.png)` |
-| 📋 Dashboard / Requests | `![Dashboard](./screenshots/dashboard.png)` |
-| ⚙️ Backend Console | `![Backend](./screenshots/backend-run.png)` |
-
----
-
-## 📁 Repository Structure
-
-```text
-UniTrust-University-Transparency-and-Secure-Transaction-System/
-├── 📂 UniTrust_Backend/        # Java OOP backend
-│   ├── AdminOfficer.java
-│   ├── Auditor.java
-│   ├── Block.java
-│   ├── BudgetService.java
-│   ├── DBConnection.java
+UniTrust/
+├── frontend/                  # Browser pages and user interface
+│   ├── index.html
+│   ├── dashboard.html
+│   ├── login.html
+│   ├── allocation.html
+│   ├── request.html
+│   ├── tracking.html
+│   ├── ledger.html
+│   ├── auditor.html
+│   └── approval.html
+│
+├── backend/                   # Java application
+│   ├── Main.java              # HTTP server and API endpoints
+│   ├── User.java              # Base user model
+│   ├── Student.java
 │   ├── DepartmentHead.java
+│   ├── Auditor.java
+│   ├── AdminOfficer.java
+│   ├── BudgetService.java
+│   ├── RequestService.java
 │   ├── FundAllocation.java
 │   ├── FundRequest.java
-│   ├── HashUtil.java
-│   ├── Json.java
-│   ├── Main.java
-│   ├── RequestService.java
-│   ├── Student.java
 │   ├── UniversityCatalog.java
-│   └── User.java
-├── 📂 UniTrustHTML/            # Frontend pages and assets
-├── .gitignore                  # Ignores build output and IDE files
-└── README.md                   # You are here ✨
+│   ├── Block.java
+│   ├── HashUtil.java
+│   ├── DBConnection.java
+│   ├── Json.java
+│   └── lib/
+│       └── mysql-connector-j-26.10.0.jar
+│
+├── docs/                      # Project and setup documentation
+│   ├── ARCHITECTURE.md
+│   ├── SETUP.md
+│   └── DATABASE.md
+│
+├── .gitignore
+├── Dockerfile
+└── README.md
 ```
 
+## Getting started
+
+Read [docs/SETUP.md](docs/SETUP.md) for the complete local setup instructions.
+
+Quick start on Windows PowerShell:
+
+```powershell
+cd backend
+javac -cp "lib/*" *.java
+java -cp ".;lib/*" Main
+```
+
+Then open [http://localhost:8080/index.html](http://localhost:8080/index.html).
+
+On macOS or Linux, use `java -cp ".:lib/*" Main` for the run command.
+
+The backend expects a MySQL database. Configure `DB_URL`, `DB_USER`, and `DB_PASSWORD` as environment variables when your database settings differ from the local defaults. See [docs/DATABASE.md](docs/DATABASE.md).
+
+## Application architecture
+
+The browser loads pages from the frontend folder. The Java application serves the pages and provides API routes for authentication, dashboard data, ledger records, budgets, and fund requests. Java connects to MySQL through JDBC.
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the component overview and API route groups.
+
+## Object-Oriented Programming
+
+The backend includes a base `User` class and role-specific classes for Student, Department Head, Auditor, and Admin Officer. The project also uses service and model classes to separate request handling, budget operations, and ledger-related responsibilities.
+
+## Team
+
+**Team 12 – OOPZ OOPZ OOPZ**
+
+- **RenzKamisato** – Repository maintainer
+- **craine01** – Contributor
+
 ---
 
-## 👩‍💻 Team
-
-**Team 12: OOPZ OOPZ OOPZ**
-Batangas State University, Alangilan Campus
-
-- **RenzKamisato**: Repository maintainer
-- **craine01**: Contributor
-
----
-
-<div align="center">
-
-Made with ☕, 💻, and 💖 for **OOP 101**
-
-⭐ *If you like this project, give it a star!* ⭐
-
-</div>
+This repository contains the application source code and project documentation. Do not commit real database passwords, private keys, or other credentials.
