@@ -53,6 +53,7 @@ public class Main {
         Paths.get("web"),
         Paths.get("public"),
         Paths.get("frontend"),
+        Paths.get("../frontend"),
         Paths.get("src/main/resources/static")
     );
 
